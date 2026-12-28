@@ -1,0 +1,1 @@
+dofile(current_mod_path .. '/Entries/Aircrafts/Su-34.lua')
