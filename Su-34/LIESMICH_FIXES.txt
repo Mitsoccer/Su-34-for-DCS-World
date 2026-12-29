@@ -1,0 +1,32 @@
+Su-34 Fixes, Stand 7 (29.12.2026)
+
+EINBAU
+1. DCS schliessen.
+2. Inhalt dieses ZIP in Saved Games\DCS\Mods\aircraft\Su-34 kopieren, alles ersetzen.
+3. PATCH_COCKPIT.bat einmal doppelklicken (neue Anker fuer die Seitendisplays).
+
+NEU
+- Zwei klickbare Bedienpulte auf den Seitenkonsolen (15 Felder je Seite).
+  Belegung: Cockpit\Scripts\Su34\Pult\felder.lua. Sprache: SU34_PULT_SPRACHE in config.lua.
+- Klappen 0 / 50 / 100 %: "Klappen in Landeposition" = eine Stufe mehr, "Klappen hoch" = eine
+  Stufe weniger, Taste F schaltet durch, oder am linken Pult anklicken.
+- Start: Nase hebt langsamer und wird in Bodennaehe bei etwa 12-13 Grad begrenzt.
+- Kamera gut 1 cm nach rechts.
+
+AUS STAND 6
+- Eigenes Su-34-Flugmodell (bin\SU34_EFM.dll): Fly-by-Wire, 7 g / 24 Grad Limit,
+  max. 120 Grad/s Rollrate. Das Fahrwerk faehrt damit in 7 Sekunden ein und aus.
+- Su-30-HUD (Codename Flanker) in NAV. In den Kampfmodi zeigt DCS sein HUD.
+- Kamera 7 cm weiter hinten, knapp 3 cm tiefer, 2 cm weiter links.
+- Autopilot: H Hoehe halten, A Lage halten, J Autoschub (Tempo halten).
+
+WENN ETWAS NICHT KLAPPT
+In config.lua "SU34_EFM = false" setzen: dann fliegt wieder das alte Flugmodell.
+"SU34_EIGENES_HUD = false": dann wieder das DCS-HUD.
+Logs: Saved Games\DCS\Logs\su34_test.csv und su34_fm_trace.csv.
+
+Nicht in DCS getestet, nur im Offline-Pruefstand.
+
+QUELLEN
+Flugmodell auf Grundlage des Su-57-EFM von IGServal (MIT-Lizenz, FM\LIZENZ_EFM.txt).
+HUD: Codename Flanker (war in der Mod enthalten).

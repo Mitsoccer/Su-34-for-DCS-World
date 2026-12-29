@@ -175,6 +175,7 @@ WPMODE:set(1)
 CURMODE:set(1)
 NAVMODE:set(1)
 VVMODE:set(1)
+if IS_SU34 and SU34_SU30_HUD then VVMODE:set(2) end
 
 --NAVMODE_LST = {getLocale("ENR"), getLocale("RTN"), getLocale("LNDG"),""}
 NAVMODE_LST = {getLocale("ENR"), getLocale("RTN"), getLocale("LNDG"),""}	-- МРШ, ВЗВ, ПОС - OVEL

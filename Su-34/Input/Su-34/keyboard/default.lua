@@ -120,6 +120,14 @@ join(res.keyCommands,{
 
 -- ===== FlankerEx MFD commands =====
 -- MFD 1
+
+{combos = {{key = 'Delete', reformers = {'LCtrl'}}}, cockpit_device_id = devices.SU34AV, down = 3801, value_down = 1, name = _('CMDS: start program'), category = _('Countermeasures')},
+{combos = {{key = 'End', reformers = {'LCtrl'}}}, cockpit_device_id = devices.SU34AV, down = 3802, value_down = 1, name = _('CMDS: stop'), category = _('Countermeasures')},
+{combos = {{key = 'Home', reformers = {'LCtrl'}}}, cockpit_device_id = devices.SU34AV, down = 3803, value_down = 1, name = _('CMDS: next program'), category = _('Countermeasures')},
+{cockpit_device_id = devices.SU34AV, down = 3804, value_down = 1, name = _('CMDS: previous program'), category = _('Countermeasures')},
+{combos = {{key = 'Insert', reformers = {'LCtrl'}}}, cockpit_device_id = devices.SU34AV, down = 3805, value_down = 1, name = _('CMDS: next mode (OFF / STBY / MAN / SEMI / AUTO)'), category = _('Countermeasures')},
+{cockpit_device_id = devices.SU34AV, down = 3806, value_down = 1, name = _('CMDS: single flare'), category = _('Countermeasures')},
+{cockpit_device_id = devices.SU34AV, down = 3807, value_down = 1, name = _('CMDS: single chaff'), category = _('Countermeasures')},
 {cockpit_device_id = devices.SU34AV, down = 10001, value_down = 1, name = _('MFD1 next page'), category = _('MFD')},
 {cockpit_device_id = devices.SU34AV, down = 10002, value_down = 1, name = _('MFD2 next page'), category = _('MFD')},
 {cockpit_device_id = devices.SU34AV, down = 10003, value_down = 1, name = _('MFD3 next page'), category = _('MFD')},

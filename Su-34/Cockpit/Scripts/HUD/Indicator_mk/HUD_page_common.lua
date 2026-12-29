@@ -47,7 +47,7 @@ HorizLine.width			= 0.004
 HorizLine.init_pos 		= {0, -0.0} 
 HorizLine.vertices		= {{-lineSize, 0}, {lineSize, 0}}
 HorizLine.element_params = {"UFC1HUDBRT", "HUD_ROLL", "HUD_PITCH"}
-HorizLine.controllers    = {{"opacity_using_parameter" ,0}, {"rotate_using_parameter",1, 1 }, {"move_up_down_using_parameter",2,  -0.8},}
+HorizLine.controllers    = {{"opacity_using_parameter" ,0}, {"rotate_using_parameter",1, 1 }, {"move_up_down_using_parameter",2,  -0.91},}
 AddElementHUD(HorizLine) -- no available photos of MKs with HUD horizon line
 
 local clamb_rate_inc	= create_mfd_tex( HUDELEMENT, 476, 4, 680, 370, 667, 185)

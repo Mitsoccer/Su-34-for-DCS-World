@@ -332,6 +332,8 @@ end
 
 local CWS_HIDE_HUD = get_param_handle("CWS_HIDE_HUD")
 function show_FC3_UHD(show)
+	-- Su-34: die Helligkeit des DCS-HUD regelt allein su34_avionics.lua
+	do return end
 	
 	if CWS_HIDE_HUD:get() == 1 then
 		CWS_HIDE_HUD:set(0)

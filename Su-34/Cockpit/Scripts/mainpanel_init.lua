@@ -11,7 +11,8 @@ shape_name   	   = "Cockpit_Su-30MK"
 
 FLANKER_Cfg = FLANKERS[aircraft_type]
 
-if aircraft_type == "Su-30MKM" then
+local is_su34 = FLANKER_Cfg ~= nil and FLANKER_Cfg.IS_SU34 == true
+if is_su34 then
 	shape_name = "Cockpit_Su-34"
 end
 
@@ -31,7 +32,7 @@ simplify_cockpit 	= false
 enable_commands_log = true
  
 cockpit_local_point = {7.59,0.975, -0.016}
-if aircraft_type == "Su-30MKM" then
+if is_su34 then
 	cockpit_local_point = {8.0, 1.305, -0.435}   -- from Su-34/Views/Su-34.lua
 end
 
@@ -69,6 +70,23 @@ MFD1SCREEN.input				= {-1, 1}
 MFD1SCREEN.output			    = {-1, 1}
 MFD1SCREEN.parameter_name		= "MFD1SCREEN"
  
+-- Steuerknueppel im Cockpit.
+-- Das Modell hatte die Animation auf den Argumenten 71/74, die DCS selbst
+-- anders belegt (Achsen vertauscht). PATCH_COCKPIT.bat legt sie im Modell auf
+-- die freien Argumente 971 (links/rechts, +1 = rechts) und
+-- 974 (vor/zurueck, +1 = gezogen). Die Werte kommen aus su34_avionics.lua.
+StickRoll                           = CreateGauge("parameter")
+StickRoll.arg_number                = 971
+StickRoll.parameter_name            = "SU34_STICK_ROLL"
+StickRoll.input                     = {-1, 1}
+StickRoll.output                    = {-1, 1}
+
+StickPitch                          = CreateGauge("parameter")
+StickPitch.arg_number               = 974
+StickPitch.parameter_name           = "SU34_STICK_PITCH"
+StickPitch.input                    = {-1, 1}
+StickPitch.output                   = {-1, 1}
+
 Pilot1Body                          = CreateGauge()
 Pilot1Body.arg_number    	        = 540
 Pilot1Body.input				    = {0.0 , 1.0}

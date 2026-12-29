@@ -133,12 +133,13 @@ su34_seg(-(VR - 0.01), 0, {{0, 0}, {0.035, 0.018}}, 0.005, vn, "SU34_WHITE")
 su34_seg(-(VR - 0.01), 0, {{0, 0}, {0.035, -0.018}}, 0.005, vn, "SU34_WHITE")
 su34_ptext("SU34_VVI", "%.0f", -VR - 0.08, 0, vd, "SU34_F_WHITE", T_S)
 
-local DY = 0.02
-for i, k in pairs({[1] = "ДЕН", [2] = "ТНГ", [3] = "Vпр", [4] = "АП", [5] = "САУ"}) do su34_stack(k, 0.93, SU34_KEY_SIDE[i] + DY, ROOT, "SU34_F_YG") end
-su34_rect(0.93, SU34_KEY_SIDE[5] + DY, 0.035, 0.1, 0.005, ROOT, "SU34_YG")
-for i, k in pairs({[1] = "СВН", [2] = "МРШ", [3] = "АВТ", [4] = "ВЫС", [5] = "РВ", [6] = "АУТ", [7] = "V"}) do su34_stack(k, -0.93, SU34_KEY_SIDE[i] + DY, ROOT, "SU34_F_YG") end
-for i = 2, 4 do su34_rect(-0.93, SU34_KEY_SIDE[i] + DY, 0.035, 0.1, 0.005, ROOT, "SU34_YG") end
-su34_seg(-0.93, SU34_KEY_SIDE[7] + DY + 0.035, {{-0.016, 0}, {0, 0.03}, {0.016, 0}, {-0.016, 0}}, 0.004, ROOT, "SU34_YG")
+su34_draw_keys(ROOT, "PFD", 0.955, nil, 0.02)
+local at = su34_node(0, 0, ROOT, {"SU34FM_FM_AT"}, {{"parameter_in_range", 0, 0.5, 1.5}})
+su34_ptext("SU34FM_FM_AT_SPD", "A/T %.0f", -0.62, 0.075, at, "SU34_F_YG", T_S)
+for m, t in ipairs({"ATT HOLD", "ALT HOLD", "LEVEL", "ROUTE"}) do
+	local ap = su34_node(0, 0, ROOT, {"SU34FM_FM_AP_MODE"}, {{"parameter_in_range", 0, m - 0.1, m + 0.1}})
+	su34_text("AP "..t, 0, -0.045, ap, "SU34_F_YG", T_S)
+end
 
 local function ticks(parent, r, n, len_major, len_minor, mat, every)
 	for i = 0, n - 1 do
@@ -166,7 +167,7 @@ su34_ring(0, 0, SR, 0.006, sd, "SU34_WHITE")
 ticks(sd, SR, 50, 0.035, 0.018, "SU34_WHITE", 5)
 numerals(sd, SR - 0.07, {"0", "1", "2", "3", "4", "5", "6", "7", "8", "9"}, "SU34_F_WHITE")
 su34_ptext("SU34_MACH", "%.2f", -0.02, 0.10, sd, "SU34_F_WHITE", T_M)
-su34_text("м", 0.09, 0.09, sd, "SU34_F_WHITE", T_S)
+su34_text("M", 0.09, 0.09, sd, "SU34_F_WHITE", T_S)
 needle(sd, "SU34_ADI_TAS_N", SR - 0.10, 0.007, "SU34_WHITE", 0.02)
 needle(sd, "SU34_ADI_IAS_N", SR - 0.03, 0.007, "SU34_WHITE", 0.03)
 su34_dot(0, 0, 0.015, sd, "SU34_WHITE")
@@ -217,13 +218,13 @@ su34_dot(0, 0, 0.015, ad, "SU34_WHITE")
 su34_ptext("SU34_QFE", "%.1f", 0, -0.12, ad, "SU34_F_WHITE", T_M)
 
 su34_ptext("SU34_TAS", "%.0f", -0.78, -0.72, ROOT, "SU34_F_WHITE", T_M, "LeftCenter")
-su34_text("и", -0.62, -0.72, ROOT, "SU34_F_WHITE", T_M, "LeftCenter")
+su34_text("T", -0.62, -0.72, ROOT, "SU34_F_WHITE", T_M, "LeftCenter")
 su34_rect(-0.72, -0.84, 0.055, 0.035, 0.004, ROOT, "SU34_WHITE")
 su34_ptext("SU34_RPM_L", "%.0f", -0.72, -0.84, ROOT, "SU34_F_WHITE", T_S)
 su34_rect(-0.56, -0.84, 0.055, 0.035, 0.004, ROOT, "SU34_WHITE")
 su34_ptext("SU34_RPM_R", "%.0f", -0.56, -0.84, ROOT, "SU34_F_WHITE", T_S)
 su34_ptext("SU34_WP_DIST", "%.1f", 0.08, -0.88, ROOT, "SU34_F_WHITE", T_M)
 su34_ptext("SU34_RALT", "%.0f", 0.70, -0.86, ROOT, "SU34_F_WHITE", T_M, "RightCenter")
-su34_text("р", 0.72, -0.86, ROOT, "SU34_F_WHITE", T_M, "LeftCenter")
+su34_text("R", 0.72, -0.86, ROOT, "SU34_F_WHITE", T_M, "LeftCenter")
 
 su34_night_dim(ROOT)

@@ -94,37 +94,20 @@ local function su34_vstack(str, x, y, parent, step)
 	end
 end
 
-function su34_softkeys(ROOT, left_sel, shade, bottom)
-	local left  = {"УПР", "МРШ", "КРТ", "МБР", "ИНФ", "СВС", "УСИ"}
-	local right = {"ТОС", "АОС", "НК", "", "", "СКЛ", "АЗД"}
-	bottom = bottom or {"СБР", "М>", "<М"}
-	if shade then
-		for i = 1, 7 do
-			local y = SU34_KEY_SIDE[i]
-			if left[i] ~= "" then su34_box_fill(-0.93, y, 0.04, 0.095, ROOT, "SU34_SHADE") end
-			if right[i] ~= "" then su34_box_fill(0.93, y, 0.04, 0.095, ROOT, "SU34_SHADE") end
-		end
-		for i = 1, #bottom do su34_box_fill(SU34_KEY_BOT[i], -0.94, 0.07, 0.035, ROOT, "SU34_SHADE") end
-	end
-	for i = 1, 7 do
-		local y = SU34_KEY_SIDE[i]
-		if left[i] ~= "" then su34_vstack(left[i], -0.93, y, ROOT, 0.050) end
-		if right[i] ~= "" then su34_vstack(right[i], 0.93, y, ROOT, 0.050) end
-	end
-	su34_rect(-0.93, SU34_KEY_SIDE[left_sel or 2], 0.03, 0.08, 0.004, ROOT, "SU34_YG")
-	for i = 1, #bottom do su34_text(bottom[i], SU34_KEY_BOT[i], -0.94, ROOT, "SU34_F_YG", SU34_T_SMALL) end
+function su34_softkeys(ROOT, page, shade)
+	su34_draw_keys(ROOT, page, 0.93, -0.94, 0, shade)
 end
 
-function su34_hsi_frame(ROOT, left_sel)
+function su34_hsi_frame(ROOT, page)
 	su34_rect(0, 0, 0.86, 0.88, 0.006, ROOT, "SU34_YG")
-	su34_softkeys(ROOT, left_sel)
+	su34_softkeys(ROOT, page)
 
 	su34_ptext("SU34_TAS", "%.0f", -0.80, 0.80, ROOT, "SU34_F_YG", SU34_T_BIG, "LeftCenter")
-	su34_text("и", -0.62, 0.80, ROOT, "SU34_F_YG", SU34_T_MED, "LeftCenter")
+	su34_text("T", -0.62, 0.80, ROOT, "SU34_F_YG", SU34_T_MED, "LeftCenter")
 	su34_ptext("SU34_IAS", "%.0f", -0.80, 0.71, ROOT, "SU34_F_YG", SU34_T_MED, "LeftCenter")
 	su34_rect(0, 0.80, 0.075, 0.045, 0.005, ROOT, "SU34_YG")
 	su34_ptext("SU34_HDG", "%03.0f", 0, 0.80, ROOT, "SU34_F_YG", SU34_T_MED)
-	su34_text("М", -0.36, -0.84, ROOT, "SU34_F_YG", SU34_T_MED)
+	su34_text("S", -0.36, -0.84, ROOT, "SU34_F_YG", SU34_T_MED)
 	su34_ptext("SU34_HSI_RANGE_KM", "%.0f", -0.24, -0.84, ROOT, "SU34_F_YG", SU34_T_MED)
 
 	local RR = 0.62

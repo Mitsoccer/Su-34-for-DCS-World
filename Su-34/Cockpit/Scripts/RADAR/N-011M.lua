@@ -35,7 +35,7 @@ perfomance =
 	-- dead_zone 				= 300.0,
 	
 	ground_clutter =
-	{spot RCS = A + B * random + C * random 
+	{ -- spot RCS = A + B * random + C * random
 		sea		   	   = {0 ,0,0},
 		land 	   	   = {0 ,3,3},		
 		artificial 	   = {1 ,5,5},

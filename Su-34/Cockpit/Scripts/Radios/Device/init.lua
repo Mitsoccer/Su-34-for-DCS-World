@@ -80,7 +80,7 @@ function SetRadioFreq(radio, value, mode)
 	if RADIOMODE:get() == 1 then
 		if radio == 1 then
 			local new_freq = math.floor(value * 1E6)
-			if mode == nil then
+			if mode == nil and presets1[ value] ~= nil then
 				COM1CURPRESET:set(value)
 				radio1curfreq:set(presets1[ value])
 				new_freq = math.floor(presets1[ value] * 1E6)
@@ -90,7 +90,7 @@ function SetRadioFreq(radio, value, mode)
 			end				
 		elseif radio == 2 then				
 			local new_freq = math.floor(value * 1E6)
-			if mode == nil then
+			if mode == nil and presets2[value] ~= nil then
 				COM2CURPRESET:set(value)
 				radio2curfreq:set(presets2[value])
 				new_freq = math.floor(presets2[ value] * 1E6)

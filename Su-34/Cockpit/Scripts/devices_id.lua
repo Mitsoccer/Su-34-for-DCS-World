@@ -47,4 +47,5 @@ devices["SURA"]					= counter()
 devices["CWS"]					= counter()
 devices["SU34AV"]				= counter()
 devices["SU34_MODE_BRIDGE"]		= counter()
+devices["ECM_1"]				= devices["CMDS"]		-- old name, still used by RWR_init.lua and WeaponSystem.lua
 

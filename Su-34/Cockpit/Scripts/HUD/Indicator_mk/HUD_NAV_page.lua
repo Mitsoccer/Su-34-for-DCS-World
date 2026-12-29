@@ -20,7 +20,8 @@ local HUDCNAVPAGE = CreateElement "ceSimple"
 HUDCNAVPAGE.name  = create_guid_string()
 HUDCNAVPAGE.init_pos			= hud_init_pos 
 HUDCNAVPAGE.element_params 	= { "CURMODE"}
-HUDCNAVPAGE.controllers    	= {{"parameter_in_range",0,1}}
+-- Su-34: Fahrt, Hoehe und Kurs in allen Modi (NAV, A/A, A/G), nicht nur in NAV
+HUDCNAVPAGE.controllers    	= {{"parameter_in_range",0,0.5,3.5}}
 AddElementHUD(HUDCNAVPAGE)
 
 AddElementHUD(add_text_param(0.7,-1.0,"MODETXT"   , "%s", HUDNAVPAGECOMN, HUD_strdefs_text1))

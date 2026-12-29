@@ -13,7 +13,7 @@ local function poly(verts, parent, mat, x, y)
 end
 
 su34_rect(0.02, -0.02, 0.80, 0.86, 0.007, ROOT, G)
-su34_page_mark(ROOT, 6, G)
+su34_page_mark(ROOT, 6)
 
 local JX, SY = -0.03, 0.44
 local jet = su34_node(JX, SY, ROOT)
@@ -29,7 +29,7 @@ local contour = {
 su34_seg(0, 0, contour, 0.007, jet, W)
 su34_dot(0.11, 0.035, 0.018, jet, W)
 
-su34_text("ВСЕ", JX - 0.045, SY + 0.30, ROOT, FG, SU34_T_MED, "RightCenter")
+su34_text("ALL", JX - 0.045, SY + 0.30, ROOT, FG, SU34_T_MED, "RightCenter")
 local drop = su34_node(0, 0, ROOT, {"SU34_BOMBS"}, {{"parameter_in_range", 0, 0.5, 99}})
 su34_text(":", JX - 0.015, SY + 0.30, drop, FG, SU34_T_MED, "RightCenter")
 su34_ptext("SU34_BOMBS", "%.0f", JX + 0.01, SY + 0.30, drop, FG, SU34_T_MED, "LeftCenter")
@@ -82,16 +82,26 @@ end
 su34_ptext("SU34_SEL_ABR", "%s", 0.78, -0.10, ROOT, FW, SU34_T_SMALL, "RightCenter")
 su34_ptext("SU34_LOAD_ABR", "%s", 0.78, -0.19, ROOT, FG, SU34_T_SMALL, "RightCenter")
 
-su34_text("ВПУ:", 0.30, -0.62, ROOT, FW, SU34_T_MED, "LeftCenter")
+su34_text("GUN:", 0.30, -0.62, ROOT, FW, SU34_T_MED, "LeftCenter")
 su34_ptext("SU34_GUN", "%.0f", 0.76, -0.62, ROOT, FW, SU34_T_MED, "RightCenter")
-su34_text("АБ:", 0.30, -0.72, ROOT, FW, SU34_T_MED, "LeftCenter")
+su34_text("BMB:", 0.30, -0.72, ROOT, FW, SU34_T_MED, "LeftCenter")
 su34_ptext("SU34_BOMBS", "%.0f", 0.76, -0.72, ROOT, FW, SU34_T_MED, "RightCenter")
 
-local LX = -0.87
-for i, k in ipairs({"ТВ", "ТП", "Г1", "Г2", "КАИ", "ПДВ"}) do su34_stack(k, LX, SU34_KEY_SIDE[i + 1], ROOT, FG) end
-su34_rect(LX, SU34_KEY_SIDE[7], 0.040, 0.105, 0.006, ROOT, G)
-su34_rect(SU34_KEY_BOT[1], -0.935, 0.085, 0.035, 0.006, ROOT, G)
-su34_text("З|П", SU34_KEY_BOT[1], -0.935, ROOT, FG, SU34_T_SMALL)
-su34_text("ПЦ", SU34_KEY_BOT[5], -0.935, ROOT, FG, SU34_T_SMALL)
+-- system states, bottom left
+local function state(row, name, param, texts)
+	local y = -0.42 - row * 0.10
+	su34_text(name, -0.72, y, ROOT, FW, SU34_T_MED, "LeftCenter")
+	for v, t in pairs(texts) do
+		local n = su34_node(0, 0, ROOT, {param}, {{"parameter_in_range", 0, v - 0.1, v + 0.1}})
+		su34_text(t, -0.32, y, n, (v == 0) and FW or FG, SU34_T_MED, "LeftCenter")
+	end
+end
+state(0, "MODE",  "SU34_MODE",   {[1] = "NAV", [2] = "A/A", [3] = "A/G"})
+state(1, "RADAR", "SU34_RDR_ON", {[0] = "OFF", [1] = "ON"})
+state(2, "TV",    "MFD_TV_ON",   {[0] = "OFF", [1] = "ON"})
+state(3, "LASER", "SU34_K_LAS",  {[0] = "OFF", [1] = "ON"})
+local jt = su34_node(0, 0, ROOT, {"SU34_K_JETT"}, {{"parameter_in_range", 0, 0.5, 1.5}})
+su34_text("JETTISON: PRESS JET AGAIN", 0, -0.28, jt, "SU34_F_RED", SU34_T_MED)
+su34_draw_keys(ROOT, "WPN", 0.93, -0.94)
 
 su34_night_dim(ROOT)

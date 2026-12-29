@@ -6,6 +6,7 @@ dofile(LockOn_Options.script_path.."MFD/Indicator/PAGES/su34_mfd_common.lua")
 if materials["SU34_JET"]  == nil then materials["SU34_JET"]  = MakeMaterial(nil, {95, 200, 215, 255}) end
 
 local ROOT = su34_page_root(SUB_PAGE_ID.SU34SYS)
+local TAB = "SU34_SYS_TAB"..SU30MFDID          -- every display keeps its own tab
 local W, G, FW, FG = "SU34_WHITE", "SU34_YG", "SU34_F_WHITE", "SU34_F_YG"
 local SUB = {0.0042, 0.0011, 0, 0}
 
@@ -27,7 +28,7 @@ end
 
 su34_seg(0, 0.47, {{-0.63, 0}, {0.63, 0}}, 0.008, ROOT, W)
 su34_seg(0, -0.815, {{-0.72, 0}, {0.72, 0}}, 0.008, ROOT, W)
-su34_page_mark(ROOT, 3, G)
+su34_page_mark(ROOT, 3)
 
 local TX, HW = -0.33, 0.09
 local function ty(v)
@@ -75,7 +76,7 @@ end
 n2box(-0.63, 0.10, "SU34_RPM_L")
 n2box(-0.03, 0.10, "SU34_RPM_R")
 
-local VPS = su34_node(0, 0, ROOT, {"SU34_SYS_TAB"}, {{"parameter_in_range", 0, 4.9, 5.1}})
+local VPS = su34_node(0, 0, ROOT, {TAB}, {{"parameter_in_range", 0, 4.9, 5.1}})
 
 local JX, JY = 0.47, 0.025
 local jet = su34_node(JX, JY, VPS)
@@ -113,14 +114,14 @@ end
 brake_box(JX - 0.225, -0.325, "SU34_WBRK_L")
 brake_box(JX + 0.225, -0.325, "SU34_WBRK_R")
 su34_text("P", JX - 0.075, -0.465, VPS, FG, SU34_T_MED, "LeftCenter")
-su34_text("торм", JX - 0.037, -0.472, VPS, FG, SU34_T_SMALL, "LeftCenter")
+su34_text("brk", JX - 0.037, -0.472, VPS, FG, SU34_T_SMALL, "LeftCenter")
 
 for _, c in ipairs({{"SU34_HYD_G", {120, 205, 40, 255}}, {"SU34_HYD_Y", {235, 185, 30, 255}}, {"SU34_HYD_R", {205, 35, 30, 255}}}) do
 	if materials[c[1]] == nil then materials[c[1]] = MakeMaterial(nil, c[2]) end
 end
-local HYD = su34_node(0, 0, ROOT, {"SU34_SYS_TAB"}, {{"parameter_in_range", 0, 3.9, 4.1}})
+local HYD = su34_node(0, 0, ROOT, {TAB}, {{"parameter_in_range", 0, 3.9, 4.1}})
 local HX, HB = 0.46, -0.22
-su34_text("ГИДРО", HX, 0.42, HYD, FW, SU34_T_MED)
+su34_text("HYD", HX, 0.42, HYD, FW, SU34_T_MED)
 su34_box_fill(HX, 0.22, 0.085, 0.09, HYD, "SU34_HYD_G")
 su34_fill({{-0.085, 0.13}, {0.085, 0.13}, {0.012, -0.06}, {-0.012, -0.06}}, {0, 1, 2, 0, 2, 3}, HYD, "SU34_HYD_Y", nil, HX, 0)
 su34_box_fill(HX, -0.14, 0.012, 0.08, HYD, "SU34_HYD_R")
@@ -131,7 +132,7 @@ local h2 = su34_node(HX + 0.090, HB, HYD, {"SU34_HYD2"}, {{"move_up_down_using_p
 su34_seg(0, 0, {{0, 0}, {0.028, 0.024}, {0.072, 0.024}, {0.072, -0.024}, {0.028, -0.024}, {0, 0}}, 0.006, h2, W)
 su34_text("2", 0.100, 0.0, h2, FW, SU34_T_MED)
 
-local DZP = su34_node(0, 0, ROOT, {"SU34_SYS_TAB"}, {{"parameter_in_range", 0, 1.9, 2.1}})
+local DZP = su34_node(0, 0, ROOT, {TAB}, {{"parameter_in_range", 0, 1.9, 2.1}})
 local SX, SY, SL = 0.19, 0.0, 0.55
 local side = {{0, 0}, {0.08, 0.03}, {0.18, 0.05}, {0.25, 0.08}, {0.33, 0.06}, {0.75, 0.06}, {0.88, 0.20},
               {0.95, 0.20}, {0.97, 0.06}, {1.0, 0.03}, {1.0, -0.02}, {0.85, -0.04}, {0.40, -0.05},
@@ -141,10 +142,10 @@ su34_seg(SX, SY, side, 0.008, DZP, "SU34_JET")
 local probe = su34_node(SX, SY, DZP, {"SU34_PROBE"}, {{"parameter_in_range", 0, 0.5, 1.5}})
 su34_seg(0, 0, {{0.20 * SL, 0.06 * SL}, {0.12 * SL, 0.12 * SL}, {0.02 * SL, 0.12 * SL}}, 0.008, probe, G)
 local pin = su34_node(0, 0, DZP, {"SU34_PROBE"}, {{"parameter_in_range", 0, -0.5, 0.5}})
-su34_text("ШТАНГА НЕ ВЫПУЩЕНА", 0.05, 0.56, pin, FW, SU34_T_SMALL)
-su34_text("ШТАНГА ВЫПУЩЕНА", 0.05 - SX, 0.56 - SY, probe, FG, SU34_T_SMALL)
+su34_text("PROBE NOT EXTENDED", 0.05, 0.56, pin, FW, SU34_T_SMALL)
+su34_text("PROBE EXTENDED", 0.05 - SX, 0.56 - SY, probe, FG, SU34_T_SMALL)
 
-local TOP = su34_node(0, 0, ROOT, {"SU34_SYS_TAB"}, {{"parameter_in_range", 0, 0.9, 1.1}})
+local TOP = su34_node(0, 0, ROOT, {TAB}, {{"parameter_in_range", 0, 0.9, 1.1}})
 local FY0, FK = -0.584, 0.073
 local PXL, TXL = 0.395, 0.59
 local function scale(x, v0, v1, base, dir)
@@ -195,9 +196,9 @@ do
 end
 for _, x in ipairs({0.075, 0.165, 0.255}) do su34_ring(x, 0.285, 0.037, 0.005, TOP, W) end
 
-local TOP2 = su34_node(0, 0, ROOT, {"SU34_SYS_TAB"}, {{"parameter_in_range", 0, 5.9, 6.1}})
+local TOP2 = su34_node(0, 0, ROOT, {TAB}, {{"parameter_in_range", 0, 5.9, 6.1}})
 local CX, CB, CH = 0.30, -0.40, 0.72
-su34_text("ТОПЛИВО", 0.46, 0.40, TOP2, FW, SU34_T_MED)
+su34_text("FUEL", 0.46, 0.40, TOP2, FW, SU34_T_MED)
 su34_box_fill(CX, CB + 0.05 * CH, 0.04, 0.05 * CH, TOP2, "SU34_HYD_R")
 su34_box_fill(CX, CB + 0.175 * CH, 0.04, 0.075 * CH, TOP2, "SU34_HYD_Y")
 su34_box_fill(CX, CB + 0.625 * CH, 0.04, 0.375 * CH, TOP2, "SU34_HYD_G")
@@ -212,36 +213,36 @@ su34_text("%", CX + 0.18, CB + CH, TOP2, FW, SU34_T_SMALL, "LeftCenter")
 
 local QX = 0.52
 su34_text("Q", QX, 0.22, TOP2, FW, SU34_T_MED, "LeftCenter")
-su34_text("л", QX + 0.072, 0.198, TOP2, FW, SU34_T_SMALL, "LeftCenter")
+su34_text("L", QX + 0.072, 0.198, TOP2, FW, SU34_T_SMALL, "LeftCenter")
 su34_ptext("SU34_FF_L", "%.0f", QX + 0.30, 0.22, TOP2, FW, SU34_T_MED, "RightCenter")
 su34_text("Q", QX, 0.12, TOP2, FW, SU34_T_MED, "LeftCenter")
-su34_text("п", QX + 0.072, 0.098, TOP2, FW, SU34_T_SMALL, "LeftCenter")
+su34_text("R", QX + 0.072, 0.098, TOP2, FW, SU34_T_SMALL, "LeftCenter")
 su34_ptext("SU34_FF_R", "%.0f", QX + 0.30, 0.12, TOP2, FW, SU34_T_MED, "RightCenter")
-su34_text("кг/мин", QX + 0.12, 0.03, TOP2, FW, SU34_T_SMALL, "LeftCenter")
+su34_text("kg/min", QX + 0.12, 0.03, TOP2, FW, SU34_T_SMALL, "LeftCenter")
 su34_text("T", QX, -0.10, TOP2, FW, SU34_T_MED, "LeftCenter")
-su34_text("ост", QX + 0.072, -0.122, TOP2, FW, SU34_T_SMALL, "LeftCenter")
+su34_text("rem", QX + 0.072, -0.122, TOP2, FW, SU34_T_SMALL, "LeftCenter")
 su34_ptext("SU34_FUEL_MIN", "%.0f", QX + 0.21, -0.20, TOP2, FW, SU34_T_MED, "RightCenter")
-su34_text("мин", QX + 0.23, -0.205, TOP2, FW, SU34_T_SMALL, "LeftCenter")
+su34_text("min", QX + 0.23, -0.205, TOP2, FW, SU34_T_SMALL, "LeftCenter")
 
-local OTH = su34_node(0, 0, ROOT, {"SU34_SYS_TAB"}, {{"parameter_in_range", 0, 1.5, 9}})
+local OTH = su34_node(0, 0, ROOT, {TAB}, {{"parameter_in_range", 0, 1.5, 9}})
 su34_seg(0, 0, {{0.125, -0.815}, {0.125, -0.535}, {0.76, -0.535}}, 0.008, OTH, W)
 su34_seg(0, 0, {{0.125, -0.815}, {0.125, -0.625}, {0.76, -0.625}}, 0.008, TOP, W)
 su34_text("G", 0.155, -0.595, OTH, FW, SU34_T_MED, "LeftCenter")
-su34_text("т", 0.225, -0.617, OTH, FW, SU34_T_SMALL, "LeftCenter")
+su34_text("f", 0.225, -0.617, OTH, FW, SU34_T_SMALL, "LeftCenter")
 su34_text("=", 0.40, -0.595, OTH, FW, SU34_T_MED)
 su34_ptext("SU34_FUEL_T", "%.1f", 0.575, -0.595, OTH, FW, SU34_T_MED, "RightCenter")
-su34_text("т.", 0.585, -0.600, OTH, FW, SU34_T_MED, "LeftCenter")
-su34_text("Д", 0.155, -0.685, ROOT, FW, SU34_T_MED, "LeftCenter")
-su34_text("кр", 0.227, -0.707, ROOT, FW, SU34_T_SMALL, "LeftCenter")
+su34_text("t", 0.585, -0.600, OTH, FW, SU34_T_MED, "LeftCenter")
+su34_text("R", 0.155, -0.685, ROOT, FW, SU34_T_MED, "LeftCenter")
+su34_text("cr", 0.227, -0.707, ROOT, FW, SU34_T_SMALL, "LeftCenter")
 su34_text("=", 0.40, -0.685, ROOT, FW, SU34_T_MED)
-su34_text("Д", 0.155, -0.770, ROOT, FW, SU34_T_MED, "LeftCenter")
-su34_text("тек", 0.227, -0.792, ROOT, FW, SU34_T_SMALL, "LeftCenter")
+su34_text("R", 0.155, -0.770, ROOT, FW, SU34_T_MED, "LeftCenter")
+su34_text("cur", 0.227, -0.792, ROOT, FW, SU34_T_SMALL, "LeftCenter")
 su34_text("=", 0.40, -0.770, ROOT, FW, SU34_T_MED)
 local air = su34_node(0, 0, ROOT, {"SU34_AIRBORNE"}, {{"parameter_in_range", 0, 0.5, 1.5}})
 su34_ptext("SU34_RANGE_CR", "%.0f", 0.600, -0.685, air, FW, SU34_T_MED, "RightCenter")
-su34_text("км", 0.615, -0.690, air, FW, SU34_T_SMALL, "LeftCenter")
+su34_text("km", 0.615, -0.690, air, FW, SU34_T_SMALL, "LeftCenter")
 su34_ptext("SU34_RANGE_KM", "%.0f", 0.600, -0.770, air, FW, SU34_T_MED, "RightCenter")
-su34_text("км", 0.615, -0.775, air, FW, SU34_T_SMALL, "LeftCenter")
+su34_text("km", 0.615, -0.775, air, FW, SU34_T_SMALL, "LeftCenter")
 
 local function t4box(x, param)
 	su34_rect(x, -0.762, 0.090, 0.037, 0.007, ROOT, W)
@@ -250,22 +251,56 @@ end
 t4box(-0.47, "SU34_T4_L")
 t4box(-0.26, "SU34_T4_R")
 
-local keys = {"ТОПЛ", "ДЗП", "СЖО", "ГИДР", "ВПС"}
-for i, k in ipairs(keys) do su34_text(k, SU34_KEY_BOT[i], -0.905, ROOT, FG, SU34_T_SMALL) end
-for _, t in ipairs({1, 2, 4, 5, 6}) do
-	local sel = su34_node(0, 0, ROOT, {"SU34_SYS_TAB"}, {{"parameter_in_range", 0, t - 0.1, t + 0.1}})
-	if t == 6 then t = 1 end
-	su34_rect(SU34_KEY_BOT[t], -0.905, 0.075, 0.034, 0.006, sel, G)
+-- right half: extra tabs
+local function tab_node(t) return su34_node(0, 0, ROOT, {TAB}, {{"parameter_in_range", 0, t - 0.1, t + 0.1}}) end
+local function row(tab, y, name, param, fmt, unit)
+	su34_text(name, 0.13, y, tab, FW, SU34_T_SMALL, "LeftCenter")
+	su34_ptext(param, fmt, 0.70, y, tab, FG, SU34_T_SMALL, "RightCenter")
+	if unit then su34_text(unit, 0.72, y, tab, FW, SU34_T_SMALL, "LeftCenter") end
 end
-su34_text("СЭС", -0.90, SU34_KEY_SIDE[5], ROOT, FG, SU34_T_SMALL, "CenterCenter", nil, 90)
-local function stack(txt, x, y0)
-	local i = 0
-	for ch in txt:gmatch("[%z\1-\127\194-\244][\128-\191]*") do
-		su34_text(ch, x, y0 - i * 0.066, ROOT, FG, SU34_T_SMALL)
-		i = i + 1
+local function lamp(tab, y, name, param, texts)
+	su34_text(name, 0.13, y, tab, FW, SU34_T_SMALL, "LeftCenter")
+	for v, t in pairs(texts) do
+		local n = su34_node(0, 0, tab, {param}, {{"parameter_in_range", 0, v - 0.1, v + 0.1}})
+		su34_text(t[1], 0.70, y, n, t[2], SU34_T_SMALL, "RightCenter")
 	end
 end
-stack("ПМТЬ", 0.92, SU34_KEY_SIDE[1] + 0.099)
-su34_stack("ПРАВ", 0.92, SU34_KEY_SIDE[7] + 0.03, ROOT, FG)
+local FY = "SU34_F_YEL"
+
+local ECS = tab_node(3)
+su34_text("ECS", 0.46, 0.40, ECS, FW, SU34_T_MED)
+row(ECS, 0.26, "CABIN ALT", "SU34_ECS_ALT", "%.0f", "m")
+row(ECS, 0.16, "ALTITUDE", "SU34_ALT", "%.0f", "m")
+lamp(ECS, 0.06, "PRESSURE", "SU34_ECS_CAN", {[0] = {"NORM", FG}, [1] = {"OPEN", FY}})
+lamp(ECS, -0.04, "CANOPY", "SU34_ECS_CAN", {[0] = {"CLOSED", FG}, [1] = {"OPEN", FY}})
+lamp(ECS, -0.14, "BLEED L", "SU34_EL_GL", {[0] = {"OFF", FY}, [1] = {"ON", FG}})
+lamp(ECS, -0.24, "BLEED R", "SU34_EL_GR", {[0] = {"OFF", FY}, [1] = {"ON", FG}})
+
+local EL = tab_node(8)
+su34_text("ELEC", 0.46, 0.40, EL, FW, SU34_T_MED)
+lamp(EL, 0.26, "GEN L", "SU34_EL_GL", {[0] = {"OFF", FY}, [1] = {"ON", FG}})
+lamp(EL, 0.16, "GEN R", "SU34_EL_GR", {[0] = {"OFF", FY}, [1] = {"ON", FG}})
+lamp(EL, 0.06, "APU GEN", "SU34_EL_APU", {[0] = {"OFF", FW}, [1] = {"ON", FG}})
+row(EL, -0.10, "AC BUS", "SU34_EL_AC", "%.0f", "V")
+row(EL, -0.20, "DC BUS", "SU34_EL_DC", "%.0f", "V")
+
+local FC = tab_node(7)
+su34_text("FCS", 0.46, 0.40, FC, FW, SU34_T_MED)
+for i, c in ipairs({{"STAB", "S"}, {"FLAPERON", "F"}, {"RUDDER", "R"}}) do
+	local y = 0.27 - (i - 1) * 0.17
+	su34_text(c[1], 0.46, y, FC, FW, SU34_T_SMALL)
+	for side, x in pairs({L = 0.29, R = 0.63}) do
+		su34_seg(x, y - 0.075, {{-0.11, 0.015}, {-0.11, 0}, {0.11, 0}, {0.11, 0.015}}, 0.005, FC, W)
+		su34_seg(x, y - 0.075, {{0, 0}, {0, 0.015}}, 0.005, FC, W)
+		local m = su34_node(x, y - 0.075, FC, {"SU34_FCS_"..c[2]..side.."_X"}, {{"move_left_right_using_parameter", 0, SU34_U}})
+		su34_fill({{0, 0.004}, {-0.016, 0.036}, {0.016, 0.036}}, {0, 1, 2}, m, G)
+	end
+end
+row(FC, -0.24, "FLAPS", "SU34_FCS_FLAP", "%.0f", "%")
+row(FC, -0.32, "SLATS", "SU34_FCS_SLAT", "%.0f", "%")
+row(FC, -0.40, "AOA LIMIT", "SU34_FCS_ALIM", "%.0f", "deg")
+lamp(FC, -0.48, "TRIM", "SU34FM_FM_WOW", {[0] = {"AUTO", FG}, [1] = {"GROUND", FW}})
+
+su34_draw_keys(ROOT, "SYS", 0.93, -0.905)
 
 su34_night_dim(ROOT)

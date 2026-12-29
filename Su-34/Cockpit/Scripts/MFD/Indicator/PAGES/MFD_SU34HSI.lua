@@ -5,10 +5,12 @@ dofile(LockOn_Options.script_path.."MFD/Indicator/PAGES/su34_mfd_common.lua")
 dofile(LockOn_Options.script_path.."MFD/Indicator/PAGES/su34_hsi_frame.lua")
 
 local ROOT = su34_page_root(SUB_PAGE_ID.SU34HSI)
-local rose, RR = su34_hsi_frame(ROOT, 2)
-su34_page_mark(ROOT, 4, "SU34_YG")
+local rose, RR = su34_hsi_frame(ROOT, "HSI")
+su34_page_mark(ROOT, 4)
+local dct = su34_node(0, 0, ROOT, {"SU34_K_DCT"}, {{"parameter_in_range", 0, 0.5, 1.5}})
+su34_ptext("SU34_K_DCT_NAME", "DCT %s", 0.00, -0.845, dct, "SU34_F_CYAN", SU34_T_SMALL, "LeftCenter")
 
-su34_text("ППМ", 0.14, 0.80, ROOT, "SU34_F_YG", SU34_T_MED, "LeftCenter")
+su34_text("WPT", 0.14, 0.80, ROOT, "SU34_F_YG", SU34_T_MED, "LeftCenter")
 su34_ptext("SU34_WP_NUM", "%.0f", 0.31, 0.80, ROOT, "SU34_F_YG", SU34_T_MED, "LeftCenter")
 local wpv = su34_node(0, 0, ROOT, {"SU34_WP_VIS"}, {{"parameter_in_range", 0, 0.9, 1.1}})
 su34_ptext("SU34_WP_NUM", "%.0f", 0.80, 0.82, wpv, "SU34_F_YG", SU34_T_BIG, "RightCenter")
@@ -18,20 +20,20 @@ su34_ptext("SU34_ETA_M", "%02.0f", 0.59, 0.72, wpv, "SU34_F_YG", SU34_T_MED, "Ce
 su34_text(":", 0.65, 0.72, wpv, "SU34_F_YG", SU34_T_MED)
 su34_ptext("SU34_ETA_S", "%02.0f", 0.72, 0.72, wpv, "SU34_F_YG", SU34_T_MED, "CenterCenter")
 su34_ptext("SU34_WP_DIST", "%.1f", 0.66, 0.63, wpv, "SU34_F_YG", SU34_T_MED, "RightCenter")
-su34_text("км", 0.80, 0.63, wpv, "SU34_F_YG", SU34_T_SMALL, "RightCenter")
+su34_text("km", 0.80, 0.63, wpv, "SU34_F_YG", SU34_T_SMALL, "RightCenter")
 
-su34_text("НЕТ", -0.80, -0.62, ROOT, "SU34_F_YG", SU34_T_MED, "LeftCenter")
+su34_text("OFF", -0.80, -0.62, ROOT, "SU34_F_YG", SU34_T_MED, "LeftCenter")
 su34_ptext("SU34_WIND_DIR", "%.0f", -0.66, -0.70, ROOT, "SU34_F_YG", SU34_T_MED, "RightCenter")
 su34_deg(-0.64, -0.68, ROOT)
 su34_ptext("SU34_WIND_SPD", "%.0f", -0.66, -0.78, ROOT, "SU34_F_YG", SU34_T_MED, "RightCenter")
-su34_text("м", -0.62, -0.78, ROOT, "SU34_F_YG", SU34_T_SMALL, "CenterCenter")
+su34_text("m/s", -0.62, -0.78, ROOT, "SU34_F_YG", SU34_T_SMALL, "CenterCenter")
 
-su34_text("СНС", 0.80, -0.62, ROOT, "SU34_F_YG", SU34_T_MED, "RightCenter")
+su34_text("GPS", 0.80, -0.62, ROOT, "SU34_F_YG", SU34_T_MED, "RightCenter")
 su34_ptext("SU34_BCN_BRG", "%.0f", 0.76, -0.70, ROOT, "SU34_F_YG", SU34_T_MED, "RightCenter")
 su34_deg(0.78, -0.68, ROOT)
 su34_ptext("SU34_BCN_DIST", "%.0f", 0.72, -0.78, ROOT, "SU34_F_YG", SU34_T_MED, "RightCenter")
-su34_text("км", 0.80, -0.78, ROOT, "SU34_F_YG", SU34_T_SMALL, "RightCenter")
-su34_text("1РМ", 0.44, -0.76, ROOT, "SU34_F_YG", SU34_T_MED)
+su34_text("km", 0.80, -0.78, ROOT, "SU34_F_YG", SU34_T_SMALL, "RightCenter")
+su34_text("BCN", 0.44, -0.76, ROOT, "SU34_F_YG", SU34_T_MED)
 
 for k = 1, 10 do
 	local n = su34_mnode(rose, "SU34_A"..k.."_X", "SU34_A"..k.."_Y", "SU34_A"..k.."_V")
@@ -77,9 +79,9 @@ for k = 1, 20 do
 end
 
 local lk = su34_node(0, 0, ROOT, {"SU34_RWR_LOCK"}, {{"parameter_in_range", 0, 0.9, 1.1}})
-su34_text("ОБЛ", -0.80, 0.58, lk, "SU34_F_RED", SU34_T_MED, "LeftCenter")
+su34_text("LOCK", -0.80, 0.58, lk, "SU34_F_RED", SU34_T_MED, "LeftCenter")
 local ln = su34_node(0, 0, ROOT, {"SU34_RWR_LAUNCH"}, {{"parameter_in_range", 0, 0.9, 1.1}})
-su34_text("ПУСК", 0.80, 0.52, ln, "SU34_F_RED", SU34_T_MED, "RightCenter")
+su34_text("LAUNCH", 0.80, 0.52, ln, "SU34_F_RED", SU34_T_MED, "RightCenter")
 
 for k = 1, 20 do
 	local base = su34_node(0, 0, rose, {"SU34_TH"..k.."_AZ", "SU34_TH"..k.."_V"},

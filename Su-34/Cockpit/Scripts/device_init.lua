@@ -67,7 +67,7 @@ creators[devices.RADIO1] = {"avLuaDevice", LockOn_Options.script_path.."RADIOS/D
 creators[devices.RADIO2] = {"avLuaDevice", LockOn_Options.script_path.."RADIOS/Device/init.lua"}
 
 creators[devices.RWR]  = {"avSimpleRWR" ,LockOn_Options.script_path.."RWR/RWR_init.lua"}
-creators[devices.CMDS] = {"avLuaDevice", LockOn_Options.script_path.."CMDS/Device/init.lua"}
+creators[devices.CMDS] = {"avLuaDevice", LockOn_Options.script_path.."Su34/Device/su34_cmds_device.lua"}
 creators[devices.PS5]  = {"avLuaDevice", LockOn_Options.script_path.."PS5/Device/init.lua"}
 creators[devices.HMCS] = {"avLuaDevice", LockOn_Options.script_path.."HMD/Device/init.lua"}
 
@@ -94,8 +94,11 @@ end
 indicators = {}
 									
 -- HUD
-if IS_SU34 then
-	-- FC3 draws the HUD
+if IS_SU34 and SU34_SU30_HUD then
+	-- eigenes HUD, Anker im Cockpit-Modell (PATCH_COCKPIT.bat)
+	indicators[#indicators + 1] = {"ccIndicator", LockOn_Options.script_path.."HUD/Indicator_su34/init.lua", nil, {{"SU34-HUD-CENTER","SU34-HUD-DOWN","SU34-HUD-RIGHT"}} }
+elseif IS_SU34 then
+	-- DCS zeichnet das HUD selbst
 elseif FLANKER_Cfg.UFC_TYPE == "SM" then
 	indicators[#indicators + 1] = 	{
 									"ccIndicator",
@@ -128,6 +131,12 @@ indicators[#indicators + 1] = {"ccIndicator", LockOn_Options.script_path.."HELME
 
 --HMD
 indicators[#indicators + 1] = {"ccIndicator", LockOn_Options.script_path.."HMD/Indicator/HMD_init.lua" , nil, nil }
+end
+
+-- Bedienpulte auf den Seitenkonsolen (Anker aus PATCH_COCKPIT.bat)
+if IS_SU34 then
+	indicators[#indicators + 1] = {"ccIndicator", LockOn_Options.script_path.."Su34/Pult/init_l.lua", nil, {{"SU34-PULTL-CENTER","SU34-PULTL-DOWN","SU34-PULTL-RIGHT"}} }
+	indicators[#indicators + 1] = {"ccIndicator", LockOn_Options.script_path.."Su34/Pult/init_r.lua", nil, {{"SU34-PULTR-CENTER","SU34-PULTR-DOWN","SU34-PULTR-RIGHT"}} }
 end
 
 -- MFD

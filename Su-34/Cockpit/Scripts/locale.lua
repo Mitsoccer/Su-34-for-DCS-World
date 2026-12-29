@@ -21,7 +21,7 @@ function getLocale(str)
 	language = "EN"
 	clanguage = LockOn_Options.cockpit_language
 	if clanguage == 'russian' or clanguage == 'native' then
-		language = "RU"
+		language = "EN"   -- Su-34: English displays only
 	end	
 	
 	if	localize_table[language] == nil then

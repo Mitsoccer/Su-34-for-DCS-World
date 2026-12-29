@@ -173,11 +173,10 @@ if SUB_PAGE_ID ~= nil then
 	SU34_PAGE_FILE[SUB_PAGE_ID.SU34SMS or -104] = "MFD_SU34SMS.lua"
 	SU34_PAGE_FILE[SUB_PAGE_ID.SU34MAP or -105] = "MFD_SU34MAP.lua"
 	SU34_PAGE_FILE[SUB_PAGE_ID.SU34INF or -106] = "MFD_SU34INF.lua"
-	SU34_PAGE_FILE[SUB_PAGE_ID.SU34BLK2 or -107] = "MFD_SU34BLK2.lua"
-	SU34_PAGE_FILE[SUB_PAGE_ID.SU34BLK5 or -108] = "MFD_SU34BLK5.lua"
 	SU34_PAGE_FILE[SUB_PAGE_ID.SU34RDR or -109] = "MFD_SU34RDR.lua"
 	SU34_PAGE_FILE[SUB_PAGE_ID.SU34TV or -110] = "MFD_SU34TV.lua"
 	SU34_PAGE_FILE[SUB_PAGE_ID.SU34BMB or -111] = "MFD_SU34BMB.lua"
+	SU34_PAGE_FILE[SUB_PAGE_ID.SU34RWR or -112] = "MFD_SU34RWR.lua"
 end
 local SU34_FLIP_ROT = {[1] = {0, 180, 0}, [2] = {0, 0, 180}}
 
@@ -216,8 +215,33 @@ SU34_KEY_TOP  = {-0.69, -0.42, -0.155, 0.115, 0.38, 0.65}
 SU34_KEY_SIDE = {0.72, 0.452, 0.184, -0.084, -0.352, -0.62, -0.888}
 SU34_KEY_BOT  = {-0.555, -0.29, -0.02, 0.25, 0.515}
 
-function su34_page_mark(root, k, mat)
-	su34_seg(SU34_KEY_TOP[k], 0.955, {{-0.06, 0}, {0.06, 0}}, 0.008, root, mat or "SU34_WHITE")
+-- Page menu next to the six top keys; the open page is boxed
+dofile(LockOn_Options.script_path.."Su34/mfd_keys.lua")
+function su34_page_mark(root, k)
+	for i, t in ipairs(SU34_TOP_KEYS) do
+		su34_text(t, SU34_KEY_TOP[i], 0.957, root, (i == k) and "SU34_F_WHITE" or "SU34_F_YG", SU34_T_SMALL)
+	end
+	su34_rect(SU34_KEY_TOP[k], 0.957, 0.075, 0.034, 0.005, root, "SU34_WHITE")
+end
+
+-- Labels of the side and bottom keys of a page, from Su34/mfd_keys.lua. Active functions are boxed.
+function su34_draw_keys(root, page, x, by, dy, shade)
+	x, by, dy = x or 0.93, by or -0.94, dy or 0
+	for k, f in pairs(SU34_KEYS[page]) do
+		local tx, ty, hw, hh
+		if k >= 21 then tx, ty, hw, hh = SU34_KEY_BOT[k - 20], by, 0.080, 0.036
+		elseif k >= 14 then tx, ty = -x, SU34_KEY_SIDE[k - 13] + dy
+		else tx, ty = x, SU34_KEY_SIDE[k - 6] + dy end
+		if hw == nil then hw, hh = 0.036, 0.0275 * #f[1] + 0.012 end
+		if shade then su34_box_fill(tx, ty, hw, hh, root, "SU34_SHADE") end
+		if f[3] == true then su34_rect(tx, ty, hw, hh, 0.005, root, "SU34_WHITE")
+		elseif f[3] then
+			local on = su34_node(0, 0, root, {(f[3]:gsub("@", tostring(SU30MFDID)))}, {{"parameter_in_range", 0, f[4] - 0.1, f[4] + 0.1}})
+			su34_rect(tx, ty, hw, hh, 0.005, on, "SU34_WHITE")
+		end
+		if k >= 21 then su34_text(f[1], tx, ty, root, "SU34_F_YG", SU34_T_SMALL)
+		else su34_stack(f[1], tx, ty, root, "SU34_F_YG") end
+	end
 end
 
 function su34_stack(txt, x, yc, parent, font)

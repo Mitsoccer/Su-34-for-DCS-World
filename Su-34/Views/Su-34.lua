@@ -5,7 +5,7 @@ ViewSettings = {
 		CockpitLocalPoint      = {8.0,1.305,-0.435},
 		CameraAngleRestriction = {false,90.000000,0.500000},
 		CameraAngleLimits      = {200,-90.000000,90.000000},
-		EyePoint               = {0.05000,0.100000,0.000000},
+		EyePoint               = {-0.09000,0.100000,-0.020000},
 		ShoulderSize		   = 0.25,
 		Allow360rotation	   = false,
 		limits_6DOF            = {x = {-0.30,0.45},y ={-0.35,0.15},z = {-0.25,1.10},roll = 90.000000},
@@ -15,7 +15,7 @@ ViewSettings = {
 		CockpitLocalPoint      = {8.0,1.305,0.390},
 		CameraAngleRestriction = {false,90.000000,0.500000},
 		CameraAngleLimits      = {200,-90.000000,90.000000},
-		EyePoint               = {0.05000,0.100000,0.000000},
+		EyePoint               = {-0.09000,0.100000,0.000000},
 		ShoulderSize		   = 0.25,
 		Allow360rotation	   = false,
 		limits_6DOF            = {x = {-0.30,0.45},y ={-0.35,0.15},z = {-1.10,0.25},roll = 90.000000},
@@ -39,9 +39,9 @@ local function head_pos_default(tab)
 	tab.viewAngle = tab.viewAngle  or 90
 	tab.hAngle    = tab.hAngle     or  0
 	tab.vAngle    = tab.vAngle     or -9 -- -9 -- -2
-	tab.x_trans   = tab.x_trans    or  0.13 --0.0592
-	tab.y_trans   = tab.y_trans    or  -0.0083 --0.0072
-	tab.z_trans   = tab.z_trans    or  0
+	tab.x_trans   = tab.x_trans    or  0.06 --0.0592
+	tab.y_trans   = tab.y_trans    or  -0.035 --0.0072
+	tab.z_trans   = tab.z_trans    or  -0.008
 	tab.rollAngle = tab.rollAngle  or  0
 	
 	return tab

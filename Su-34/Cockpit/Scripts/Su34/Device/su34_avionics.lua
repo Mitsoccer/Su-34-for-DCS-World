@@ -69,7 +69,7 @@ local function picture_page(code)
 	if code ~= PICTURE_CODE then return -1 end
 	return is_aa() and SUB_PAGE_ID.SU34RDR or SUB_PAGE_ID.SU34TV
 end
-local PAGE_CYCLE = {SUB_PAGE_ID.SU34ADI, SUB_PAGE_ID.SU34HSI, SUB_PAGE_ID.SU34MAP, SUB_PAGE_ID.SU34SYS, SUB_PAGE_ID.SU34SMS, -1}
+local PAGE_CYCLE = {SUB_PAGE_ID.SU34ADI, SUB_PAGE_ID.SU34HSI, SUB_PAGE_ID.SU34MAP, SUB_PAGE_ID.SU34SYS, SUB_PAGE_ID.SU34RWR, SUB_PAGE_ID.SU34BMB, SUB_PAGE_ID.SU34SMS, -1}
 local PAGE_CMD_BASE = 10000
 for n = 1, 5 do dev:listen_command(PAGE_CMD_BASE + n) end
 
@@ -100,59 +100,16 @@ local map_range_i = 4
 
 local BMB = {K = 0.232 / 25000, HW = 0.695, UP = 1.228, DN = 0.232, DMIN = 17000, DMAX = 72000, HA = math.deg(math.asin(25 / 72))}
 
-local TOP_PAGES = {SUB_PAGE_ID.SU34ADI, SUB_PAGE_ID.SU34BLK2, SUB_PAGE_ID.SU34SYS, SUB_PAGE_ID.SU34HSI, SUB_PAGE_ID.SU34BLK5, SUB_PAGE_ID.SU34SMS}
-local KEY_LEFT, KEY_BOTTOM = 13, 20
-
 local function is_page(cur, id) return math.abs(cur - id) < 0.1 end
 
 local bezel_seq = 0
 
 local inf_tab = 1
-local sys_tab = 5
 local hyd1, hyd2 = 0, 0
-local FUEL_MAX = 9500
+local FUEL_MAX = 12100
 local fuel_start = 0
 
-local function bezel_press(code, btn)
-	local h = get_param_handle("SU30MFD"..code.."MODE")
-	local cur = h:get()
-	if btn >= 1 and btn <= 6 then
-		local pic = picture_page(code)
-		if pic ~= -1 and btn == (is_aa() and 2 or 6) then h:set(pic) else h:set(TOP_PAGES[btn]) end
-		return
-	end
-	if is_page(cur, SUB_PAGE_ID.SU34SMS) then
-		return
-	end
-	if is_page(cur, SUB_PAGE_ID.SU34BMB) then
-		if btn == KEY_LEFT + 7 then h:set(SUB_PAGE_ID.SU34SMS) end
-		return
-	end
-	if is_page(cur, SUB_PAGE_ID.SU34SYS) then
-		local t = btn - KEY_BOTTOM
-		if t == 1 then sys_tab = (sys_tab == 1) and 6 or 1
-		elseif t == 2 or t == 4 or t == 5 then sys_tab = t end
-		return
-	end
-	local on_map = is_page(cur, SUB_PAGE_ID.SU34MAP)
-	local on_inf = is_page(cur, SUB_PAGE_ID.SU34INF)
-	local on_nav = on_map or on_inf or is_page(cur, SUB_PAGE_ID.SU34HSI)
-	if not on_nav then return end
-	if btn == KEY_LEFT + 2 then h:set(SUB_PAGE_ID.SU34HSI)
-	elseif btn == KEY_LEFT + 3 then h:set(SUB_PAGE_ID.SU34MAP)
-	elseif btn == KEY_LEFT + 5 then h:set(SUB_PAGE_ID.SU34INF)
-	elseif on_inf then
-		if btn == KEY_BOTTOM + 1 then h:set(SUB_PAGE_ID.SU34HSI)
-		elseif btn == KEY_BOTTOM + 2 then inf_tab = 1
-		elseif btn == KEY_BOTTOM + 3 then inf_tab = 2 end
-	elseif btn == KEY_BOTTOM + 2 then
-		if on_map then map_range_i = math.min(map_range_i + 1, #MAP_RANGES)
-		else hsi_range_i = math.min(hsi_range_i + 1, #HSI_RANGES) end
-	elseif btn == KEY_BOTTOM + 3 then
-		if on_map then map_range_i = math.max(map_range_i - 1, 1)
-		else hsi_range_i = math.max(hsi_range_i - 1, 1) end
-	end
-end
+local function bezel_press(code, btn) if SU34K then SU34K.press(code, btn) end end
 
 dofile(LockOn_Options.script_path.."Su34/su34_charts.lua")
 local chart_id = su34_chart_for(get_terrain_related_data and get_terrain_related_data("name"))
@@ -214,15 +171,15 @@ end
 p("SU34_SEL_ABR"):set(" ")
 p("SU34_LOAD_ABR"):set(" ")
 local ADAPTER = {
-	{0.05, "АБ-НАР",   "bomb"},
-	{0.10, "КАБ-1500", "bomb"},
-	{0.15, "ФАБ-1500", "bomb"},
-	{0.25, "Р-77",     "aa"},
-	{0.30, "Р-27",     "aa"},
-	{0.35, "Р-27",     "aa"},
-	{0.45, "Х-29/31",  "ag"},
-	{0.55, "Р-73",     "aa"},
-	{1.00, "Х-58/59",  "ag"},
+	{0.05, "BMB/RKT",   "bomb"},
+	{0.10, "KAB-1500", "bomb"},
+	{0.15, "FAB-1500", "bomb"},
+	{0.25, "R-77",     "aa"},
+	{0.30, "R-27",     "aa"},
+	{0.35, "R-27",     "aa"},
+	{0.45, "Kh-29/31",  "ag"},
+	{0.55, "R-73",     "aa"},
+	{1.00, "Kh-58/59",  "ag"},
 }
 local function adapter_of(v)
 	if v == nil or v < 0.02 then return nil end
@@ -272,7 +229,7 @@ local function follow_mode()
 	local want = cur
 	if mode == 3 then want = tv
 	elseif mode == 2 then want = rdr
-	elseif is_page(cur, tv) then want = -1 end
+	elseif mode == 1 and is_page(cur, rdr) then want = tv end
 	if not is_page(cur, want) then h:set(want) end
 end
 
@@ -280,7 +237,7 @@ function post_initialize()
 	SU34_NAV:set(1)
 end
 
-function SetCommand(command, value)
+local function su34_command(command, value)
 	if command == 10030 then
 		dispatch_action(nil, Keys.ToggleMirrors)
 		return
@@ -296,7 +253,11 @@ function SetCommand(command, value)
 		print_message_to_user("MFD5 mirror fix: setting "..what[v])
 		return
 	end
-	if command == 84 then gun_firing = true return end
+	if command == 84 then
+		gun_firing = true
+		if not gun_mode and SU34_MODE:get() > 1.5 then SU34CM.trigger(4) end      -- SEMI: own weapon release
+		return
+	end
 	if command == 85 then gun_firing = false return end
 	if command == Keys.PlaneModeCannon then
 		gun_mode = true
@@ -307,7 +268,7 @@ function SetCommand(command, value)
 	if command > 3100 and command < 3300 then
 		if value <= 0 then return end
 		local base = (command >= 3200) and 3200 or 3100
-		bezel_press((base == 3200) and 2 or 1, command - base)
+		bezel_press((base == 3200) and 5 or 1, command - base)
 		return
 	end
 	if command == 74 then wbrk_l, wbrk_r = true, true return end
@@ -367,7 +328,7 @@ end
 local function geo_text(x, z)
 	local la, lo = geo(x, z)
 	if la == nil then return "--", "--" end
-	return ((la >= 0) and "с " or "ю ")..dms(la, 2), ((lo >= 0) and "в " or "з ")..dms(lo, 3)
+	return ((la >= 0) and "N " or "S ")..dms(la, 2), ((lo >= 0) and "E " or "W ")..dms(lo, 3)
 end
 
 local function inf_row(k, num, name, x, z, cur)
@@ -401,11 +362,13 @@ local function inf_update(sx, sz)
 			list[#list + 1] = {af = af, d = dx * dx + dz * dz}
 		end
 		table.sort(list, function(u, v) return u.d < v.d end)
+		SU34K.airfields = list
 		for i = 1, math.min(#list, INF_ROWS) do
 			n = n + 1
-			inf_row(n, i, string.sub(list[i].af.name or " ", 1, 12), list[i].af.x, list[i].af.y, false)
+			inf_row(n, i, string.sub(list[i].af.name or " ", 1, 12), list[i].af.x, list[i].af.y, i == SU34K.inf_cur)
 		end
 	end
+	SU34K.rows = n
 	for k = n + 1, INF_ROWS do pk("SU34_INF", k, "_V"):set(0) end
 end
 
@@ -428,7 +391,204 @@ function st.pick_near(sx, sz)
 	for k = 1, st.near_n do st.near_ids[k] = sc[k].i end
 end
 
+-- STEUERKNUEPPEL. Der Knueppel folgt direkt den Eingabe-Achsen (2001 = Nicken,
+-- 2002 = Rollen). Ohne Achsen (Tastatur) dienen die DCS-Sensorwerte, die in
+-- diesem Flugmodell vertauscht ankommen. Vorzeichen: -1 dreht die Richtung um.
+local STICK_PITCH_SIGN = 1
+local STICK_ROLL_SIGN  = 1
+local axis_pitch, axis_roll = nil, nil
+dev:listen_command(2001)
+dev:listen_command(2002)
+
+local function sensor(name)
+	local f = sensor_data[name]
+	if f == nil then return 0 end
+	return f() or 0
+end
+
+local function update_stick()
+	local pitch = axis_pitch or sensor("getStickRollPosition") / 100
+	local roll  = axis_roll  or sensor("getStickPitchPosition") / 100
+	p("SU34_STICK_PITCH"):set(clamp(STICK_PITCH_SIGN * pitch, -1, 1))
+	p("SU34_STICK_ROLL"):set(clamp(STICK_ROLL_SIGN * roll, -1, 1))
+end
+
+-- FAHRWERK. Das einfache Flugmodell kennt nur "umschalten" (68). Die Befehle
+-- "einfahren" (430) und "ausfahren" (431) werden hier uebersetzt, aber nur,
+-- wenn sich das Fahrwerk nach einer Sekunde nicht von selbst bewegt.
+local GEAR_TOGGLE, GEAR_UP, GEAR_DOWN = 68, 430, 431
+local gear_req, gear_note = nil, "-"
+dev:listen_command(GEAR_TOGGLE)
+dev:listen_command(GEAR_UP)
+dev:listen_command(GEAR_DOWN)
+
+local function gear_command(command)
+	if command == GEAR_TOGGLE then gear_note = "68" return end
+	local want = (command == GEAR_DOWN) and 1 or 0
+	local now  = get_aircraft_draw_argument_value(0)
+	gear_note = tostring(command)
+	if math.abs(now - want) < 0.02 then gear_req = nil return end
+	if gear_req ~= nil and gear_req.want == want then return end
+	gear_req = {want = want, start = now, t = 0}
+end
+
+local function update_gear()
+	if gear_req == nil then return end
+	gear_req.t = gear_req.t + update_time_step
+	if gear_req.t < 1.0 then return end
+	local moved = math.abs(get_aircraft_draw_argument_value(0) - gear_req.start) > 0.005
+	local on_ground = sensor("getWOW_LeftMainLandingGear") > 0
+	if not moved and not (gear_req.want == 0 and on_ground) then
+		gear_note = "translated_68"
+		dispatch_action(nil, GEAR_TOGGLE)
+	end
+	gear_req = nil
+end
+
+-- HUD-UMSCHALTUNG: in NAV zeigt die Su-34 das Su-30-HUD, das DCS-HUD wird dafuer
+-- abgedunkelt (747). In den Kampfmodi kommt das DCS-HUD zurueck (746).
+local hud_dcs, hud_t = nil, 0
+local function update_hud()
+	if not SU34_SU30_HUD then return end
+	hud_t = hud_t + update_time_step
+	if hud_t < 4 then return end
+	local want = p("CURMODE"):get() ~= 1
+	if want == hud_dcs then return end
+	hud_dcs = want
+	for i = 1, 1200 do dispatch_action(nil, want and 746 or 747) end
+end
+
+-- KEYS of the side-console panels (Su34/Device/su34_pult.lua) and of the three right displays
+dofile(LockOn_Options.script_path.."Su34/Pult/felder.lua")
+local function panel_key(command, value)
+	for side, base in pairs(SU34_PULT_CMD) do
+		local k = command - base
+		if k >= 1 and k <= 24 then
+			if value > 0 then SU34PU.key(side, k) end
+			return true
+		end
+	end
+	for disp, base in pairs(SU34_MFD_KEYS) do
+		local k = command - base
+		if k >= 1 and k <= 25 then
+			if value > 0 then bezel_press(disp, k) end
+			return true
+		end
+	end
+	return false
+end
+
+local FLAP_TXT = {[0] = "0 %", [1] = "50 %", [2] = "100 %"}
+local flap_seen = nil
+local function update_flap_text()
+	local set = math.floor(p("SU34FM_FLAP_SET"):get() + 0.5)
+	if flap_seen ~= nil and set ~= flap_seen then print_message_to_user("Flaps "..(FLAP_TXT[set] or "?"), 2) end
+	flap_seen = set
+end
+
+-- TESTLOG: Saved Games/DCS/Logs/su34_test.csv (Schalter SU34_TESTLOG in config.lua)
+local tl = {t = 0, n = 0}
+local function update_testlog()
+	if not SU34_TESTLOG or tl.off then return end
+	tl.t = tl.t + update_time_step
+	if tl.t < 0.25 then return end
+	tl.t = 0
+	local ok = pcall(function()
+		if tl.f == nil then
+			tl.f = io.open(lfs.writedir().."Logs/su34_test.csv", "w")
+			tl.f:write("t;ias_ms;tas_ms;mach;alt_m;ralt_m;vv_ms;pitch_deg;roll_deg;hdg_deg;aoa_deg;g;fuel_kg;thr_l;thr_r;rpm_l;wow;gear0;gear3;gear5;gear_cmd;flap;sens_pitch;sens_roll;axis_pitch;axis_roll;arg71;arg74;ap;at;mfd_key\n")
+		end
+		local r = {get_model_time(), sensor("getIndicatedAirSpeed"), sensor("getTrueAirSpeed"), sensor("getMachNumber"),
+			sensor("getBarometricAltitude"), sensor("getRadarAltitude"), sensor("getVerticalVelocity"),
+			sensor("getPitch") * RAD, sensor("getRoll") * RAD, sensor("getHeading") * RAD, sensor("getAngleOfAttack") * RAD,
+			sensor("getVerticalAcceleration"), sensor("getTotalFuelWeight"), sensor("getThrottleLeftPosition"),
+			sensor("getThrottleRightPosition"), sensor("getEngineLeftRPM"), sensor("getWOW_LeftMainLandingGear"),
+			get_aircraft_draw_argument_value(0), get_aircraft_draw_argument_value(3), get_aircraft_draw_argument_value(5),
+			gear_note, p("SU34FM_FM_FLAP"):get(), sensor("getStickPitchPosition"), sensor("getStickRollPosition"),
+			axis_pitch or "-", axis_roll or "-",
+			get_cockpit_draw_argument_value(71), get_cockpit_draw_argument_value(74),
+			p("SU34FM_FM_AP_MODE"):get(), p("SU34FM_FM_AT"):get(), SU34K.msg}
+		for i = 1, #r do if type(r[i]) == "number" then r[i] = string.format("%.3f", r[i]) end end
+		tl.f:write(table.concat(r, ";").."\n")
+		tl.n = tl.n + 1
+		if tl.n % 8 == 0 then tl.f:flush() end
+	end)
+	if not ok then tl.off = true end
+end
+
+-- DISPLAY KEYS: labels in Su34/mfd_keys.lua, actions in Su34/Device/su34_keys.lua
+SU34AV_CTX = {
+	picture_page = picture_page, is_aa = is_aa,
+	route_count = function() return routes and #routes or 0 end,
+	get_wp = function() return wp_index end,
+	set_wp = function(i) wp_index = clamp(i, math.min(2, math.max(1, routes and #routes or 1)), math.max(1, routes and #routes or 1)) end,
+	get_direct = function() return st.direct end,
+	set_direct = function(a) st.direct = a end,
+	airfield = function(i)
+		if inf_tab ~= 2 or SU34K.airfields == nil then      -- the list is only sorted while it is on a display
+			local x, _, z = sensor_data.getSelfCoordinates()
+			local keep = inf_tab
+			inf_tab = 2 inf_update(x, z) inf_tab = keep inf_timer = 0
+		end
+		return SU34K.airfields and SU34K.airfields[i] and SU34K.airfields[i].af
+	end,
+	hsi_range = function(s) hsi_range_i = clamp(hsi_range_i + s, 1, #HSI_RANGES) end,
+	map_range = function(s) map_range_i = clamp(map_range_i + s, 1, #MAP_RANGES) end,
+	get_inf_tab = function() return inf_tab end,
+	set_inf_tab = function(t) inf_tab = t inf_timer = 0 end,
+	inf_rows = function() return SU34K.rows or 0 end,
+	alt = function() return sensor("getBarometricAltitude") end,
+}
+local near4, near4_t = {}, -1
+function SU34AV_CTX.airfields(n)             -- the nearest n airfields, sorted at most once per second
+	local now = math.floor(start_timer)
+	if now ~= near4_t then
+		near4_t = now
+		local x, _, z = sensor_data.getSelfCoordinates()
+		near4 = {}
+		for _, af in ipairs(airfields) do
+			local dn, de = af.x - x, af.y - z
+			near4[#near4 + 1] = {af = af, name = af.name, dist = math.sqrt(dn * dn + de * de) / 1000, brg = wrap360(math.atan2(de, dn) * RAD)}
+		end
+		table.sort(near4, function(u, v) return u.dist < v.dist end)
+	end
+	return near4
+end
+function SU34AV_CTX.position()
+	local x, _, z = sensor_data.getSelfCoordinates()
+	return geo_text(x, z)
+end
+function SU34AV_CTX.gs()
+	local vx, _, vz = sensor_data.getSelfVelocity()
+	return math.sqrt(vx * vx + vz * vz) * 3.6
+end
+dofile(LockOn_Options.script_path.."Su34/Device/su34_cmds.lua")
+dofile(LockOn_Options.script_path.."Su34/Device/su34_keys.lua")
+dofile(LockOn_Options.script_path.."Su34/Device/su34_pult.lua")
+
+local function update_extras()
+	SU34CM.update(update_time_step)
+	SU34K.update(update_time_step)
+	update_stick()
+	update_gear()
+	update_hud()
+	update_flap_text()
+	SU34PU.update(update_time_step)
+	update_testlog()
+end
+
+function SetCommand(command, value)
+	if command == 2001 then axis_pitch = value return end
+	if command == 2002 then axis_roll  = value return end
+	if command == GEAR_TOGGLE or command == GEAR_UP or command == GEAR_DOWN then gear_command(command) return end
+	if panel_key(command, value) then return end
+	if SU34CM.command(command, value) then return end
+	if SU34K.command(command) then return end
+	su34_command(command, value)
+end
+
 function update()
+	update_extras()
 	follow_mode()
 	local t = math.floor(get_absolute_model_time()) % 86400
 	if t ~= st.clock_s then
@@ -484,22 +644,25 @@ function update()
 	p("SU34_ALT_NEEDLE"):set(math.rad(-(alt % 1000) / 1000 * 360))
 
 	local wp_dist, wp_rel, wp_brg = 0, 0, 0
-	if routes ~= nil and #routes >= 1 then
-		if wp_index > #routes then wp_index = #routes end
-		local wp = routes[wp_index]
+	if st.direct ~= nil or (routes ~= nil and #routes >= 1) then
+		if routes ~= nil and wp_index > #routes then wp_index = math.max(1, #routes) end
+		local wp = st.direct or routes[wp_index]
 		if wp ~= nil and wp.x ~= nil and wp.y ~= nil then
 			local sx, sa, sz = sensor_data.getSelfCoordinates()
 			local dn, de = wp.x - sx, wp.y - sz
 			wp_dist = math.sqrt(dn * dn + de * de)
 			wp_brg  = wrap360(math.atan2(de, dn) * RAD)
 			wp_rel  = wrap180(wp_brg - hdg)
-			if wp_dist < 1500 and wp_index < #routes then wp_index = wp_index + 1 end
+			if st.direct == nil and SU34K.auto and wp_dist < 1500 and wp_index < #routes then wp_index = wp_index + 1 end
 		end
 		p("SU34_WP_VIS"):set(1)
+		p("SU34FM_AP_NAV_OK"):set(wp_dist > 1000 and 1 or 0)
+		p("SU34FM_AP_NAV_TRK"):set(wp_brg)
 	else
 		p("SU34_WP_VIS"):set(0)
+		p("SU34FM_AP_NAV_OK"):set(0)
 	end
-	p("SU34_WP_NUM"):set(wp_index - 1)
+	p("SU34_WP_NUM"):set(st.direct and 0 or wp_index - 1)
 	p("SU34_WP_DIST"):set(wp_dist / 1000)
 	local eta = 0
 	if gs > 50 then eta = wp_dist / (gs / 3.6) end
@@ -659,6 +822,7 @@ function update()
 	end
 
 	local any_lock, any_launch = 0, 0
+	local emitters = 0
 	local blink = (math.floor(start_timer * 3) % 2)
 	for k = 1, 20 do
 		local i = st.rwr_idx[k]
@@ -666,6 +830,7 @@ function update()
 		local shown = pk("RWR", i, "SHOWN"):get() or 0
 		local vis = (type(sig) == "number" and sig > 0 and shown == 1) and 1 or 0
 		pk("SU34_TH", k, "_V"):set(vis)
+		emitters = emitters + vis
 		if vis == 1 then
 			local az = pk("RWR_CONTACT", i, "AZIMUTH"):get() or 0
 			local pw = pk("RWR_CONTACT", i, "POWER_SYN"):get() or 1
@@ -685,6 +850,8 @@ function update()
 		end
 	end
 	p("SU34_RWR_LOCK"):set(any_lock)
+	if any_lock == 1 then SU34CM.trigger(5) end      -- AUTO: radar lock or launch
+	p("SU34_EW_N"):set(emitters)
 	p("SU34_RWR_LAUNCH"):set((any_launch == 1 and blink == 1) and 1 or 0)
 
 	local rpm_l, rpm_r = 0, 0
@@ -705,7 +872,6 @@ function update()
 	hyd2 = hyd2 + (0.86 * clamp(rpm_r / 50, 0, 1) - hyd2) * hk
 	p("SU34_HYD1"):set(hyd1 * 0.53)
 	p("SU34_HYD2"):set(hyd2 * 0.53)
-	p("SU34_SYS_TAB"):set(sys_tab)
 	local t4l, t4r = 0, 0
 	if sensor_data.getEngineLeftTemperatureBeforeTurbine  ~= nil then t4l = (sensor_data.getEngineLeftTemperatureBeforeTurbine()  or 273) - 273 end
 	if sensor_data.getEngineRightTemperatureBeforeTurbine ~= nil then t4r = (sensor_data.getEngineRightTemperatureBeforeTurbine() or 273) - 273 end
@@ -747,7 +913,7 @@ function update()
 		local txt, kind = " ", "bomb"
 		if a ~= nil then kind = a[3] end
 		if loaded then
-			if a ~= nil then txt = a[2] else txt = "МБД" end
+			if a ~= nil then txt = a[2] else txt = "MER" end
 			if kind == "bomb" then bombs = bombs + 1 end
 		end
 		ST_ABR[k]:set(txt)

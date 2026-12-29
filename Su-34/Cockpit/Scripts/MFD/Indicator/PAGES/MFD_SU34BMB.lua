@@ -6,7 +6,7 @@ dofile(LockOn_Options.script_path.."MFD/Indicator/PAGES/su34_mfd_common.lua")
 local G, W, C = "SU34_YG", "SU34_WHITE", "SU34_CREAM"
 local FG, FW, FC = "SU34_F_YG", "SU34_F_WHITE", "SU34_F_CREAM"
 local ROOT = su34_page_root(SUB_PAGE_ID.SU34BMB)
-su34_page_mark(ROOT, 6, G)
+su34_page_mark(ROOT, 2)
 
 local FX0, FX1, FY0, FY1 = -0.60, 0.79, -0.70, 0.76
 local AX, AY = (FX0 + FX1) / 2, -0.468
@@ -114,7 +114,7 @@ su34_seg(AX, AY, {{0, 0.022}, {0, -0.026}}, 0.007, ROOT, W)
 su34_seg(AX, AY, {{-0.022, 0.002}, {0.022, 0.002}}, 0.006, ROOT, W)
 su34_seg(AX, AY, {{-0.010, -0.022}, {0.010, -0.022}}, 0.006, ROOT, W)
 local ok = su34_node(0, 0, ROOT, {"SU34_BMB_OK"}, {{"parameter_in_range", 0, 0.5, 1.5}})
-su34_text("ПР", AX - 0.075, AY - 0.125, ok, FC, SU34_T_MED)
+su34_text("IN", AX - 0.075, AY - 0.125, ok, FC, SU34_T_MED)
 local cue = su34_node(AX, AY, wp, {"SU34_BMB_OK"}, {{"parameter_in_range", 0, -0.5, 0.5}})
 su34_rect(0.165, -0.128, 0.15, 0.037, 0.005, cue, W)
 su34_seg(0.115, 0, {{0, -0.091}, {0, -0.165}}, 0.005, cue, W)
@@ -122,7 +122,7 @@ su34_seg(0.215, 0, {{0, -0.091}, {0, -0.165}}, 0.005, cue, W)
 su34_text("V", 0.25, -0.128, cue, "SU34_F_YEL", SU34_T_SMALL)
 su34_seg(0.287, -0.128, {{0, 0.022}, {0, -0.022}}, 0.005, cue, "SU34_YEL")
 su34_seg(0.287, -0.128, {{-0.012, -0.008}, {0, -0.022}, {0.012, -0.008}}, 0.005, cue, "SU34_YEL")
-su34_text("М:100", FX1 - 0.012, FY0 + 0.025, ROOT, FG, SU34_T_SMALL, "RightCenter")
+su34_text("S:100", FX1 - 0.012, FY0 + 0.025, ROOT, FG, SU34_T_SMALL, "RightCenter")
 
 local LAD_X, LAD_0 = -0.71, -0.659
 su34_seg(LAD_X, LAD_0, {{0, 100 * K}, {0, -0.157}, {-0.02, -0.157}}, 0.006, ROOT, G)
@@ -144,10 +144,15 @@ local TX, TY, TR = -0.535, -0.786, 0.057
 su34_ring(TX, TY, TR, 0.006, ROOT, G)
 su34_seg(TX, 0, {{0, TY + TR}, {0, FY0}}, 0.006, ROOT, G)
 su34_ptext("SU34_BMB_T", "%.0f", TX, TY, wp, FG, SU34_T_SMALL)
-su34_text("ПО 1", -0.43, -0.735, ROOT, FG, SU34_T_SMALL)
-su34_text("СПЗ", -0.465, -0.868, ROOT, FG, SU34_T_SMALL)
-su34_text("УМПК", 0.535, -0.741, ROOT, FG, SU34_T_SMALL, "LeftCenter")
-su34_text("УМПБ", 0.535, -0.816, ROOT, FG, SU34_T_SMALL, "LeftCenter")
+su34_text("TTG", -0.445, -0.735, ROOT, FG, SU34_T_SMALL)
+su34_ptext("SU34_SEL_ABR", "%s", 0.535, -0.741, ROOT, FG, SU34_T_SMALL, "LeftCenter")
+su34_ptext("SU34_GUN", "GUN %.0f", 0.535, -0.816, ROOT, FG, SU34_T_SMALL, "LeftCenter")
+su34_ptext("SU34_WP_NUM", "TGT %.0f", -0.80, 0.87, wp, FC, SU34_T_SMALL, "LeftCenter")
+su34_ptext("SU34_WP_DIST", "%.1f km", -0.52, 0.87, wp, FC, SU34_T_SMALL, "LeftCenter")
+local rad = su34_node(0, 0, ROOT, {"SU34_RDR_ON"}, {{"parameter_in_range", 0, 0.5, 1.5}})
+su34_text("RADAR", -0.10, 0.87, rad, "SU34_F_YEL", SU34_T_SMALL, "LeftCenter")
+local las = su34_node(0, 0, ROOT, {"SU34_K_LAS"}, {{"parameter_in_range", 0, 0.5, 1.5}})
+su34_text("LASER", 0.18, 0.87, las, "SU34_F_YEL", SU34_T_SMALL, "LeftCenter")
 
 local BR = 0.045
 for i, st in ipairs({{"1", 0.322}, {"2", -0.232}, {"3", 0.433}, {"4", -0.343}}) do
@@ -162,23 +167,14 @@ for i, st in ipairs({{"1", 0.322}, {"2", -0.232}, {"3", 0.433}, {"4", -0.343}}) 
 	su34_text(st[1], st[2], -0.765, ROOT, FG, SU34_T_SMALL)
 end
 
-local DY = 0.03
-su34_stack("БЗ", -0.87, SU34_KEY_SIDE[3] + DY, ROOT, FG)
-su34_rect(-0.87, SU34_KEY_SIDE[3] + DY, 0.045, 0.12, 0.006, ROOT, G)
-for i, k in ipairs({"Г1", "Г2", "КАИ", "ПДВ"}) do su34_stack(k, -0.87, SU34_KEY_SIDE[i + 3] + DY, ROOT, FG) end
-for i = 1, 6 do su34_stack("Ц"..i, 0.87, SU34_KEY_SIDE[i + 1] + DY, ROOT, FG) end
-for i = 2, 4 do
-	local y = SU34_KEY_SIDE[i + 1] + DY
-	su34_rect(0.87, y, 0.045, 0.12, 0.006, ROOT, G)
-	su34_dot(FX1, y, 0.017, ROOT, G)
-	su34_seg(0, y, {{FX1, 0}, {0.825, 0}}, 0.006, ROOT, G)
+-- the target in use is connected to its key
+for i = 1, 6 do
+	local y = SU34_KEY_SIDE[i]
+	local sel = su34_node(0, 0, ROOT, {"SU34_WP_NUM"}, {{"parameter_in_range", 0, i - 0.1, i + 0.1}})
+	su34_dot(FX1, y, 0.017, sel, G)
+	su34_seg(0, y, {{FX1, 0}, {0.88, 0}}, 0.006, sel, G)
 end
-
-local BY = -0.935
-su34_text("ВК", -0.75, BY, ROOT, "SU34_F_YEL", SU34_T_SMALL)
-for i, k in ipairs({"Т Р К", "И С П", "М>", "М<", "П Ц"}) do su34_text(k, SU34_KEY_BOT[i], BY, ROOT, FG, SU34_T_SMALL) end
-su34_rect(SU34_KEY_BOT[1], BY, 0.09, 0.035, 0.006, ROOT, G)
-su34_rect(SU34_KEY_BOT[5], BY, 0.09, 0.035, 0.006, ROOT, G)
+su34_draw_keys(ROOT, "ATK", 0.93, -0.94)
 
 su34_ptext("SU34_CLOCK", "%s", 0.79, 0.87, ROOT, FG, SU34_T_SMALL, "RightCenter")
 su34_night_dim(ROOT)

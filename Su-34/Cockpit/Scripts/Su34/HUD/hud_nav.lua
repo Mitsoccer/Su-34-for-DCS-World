@@ -84,8 +84,8 @@ do
 end
 
 -- ---------------------------------------------------------------- mode block and bottom line
-su34_text("МРШ", 168, -118, ROOT, "CenterCenter", "G", SU34_TXT_SMALL)
-su34_text("ВЫС", 168, -148, ROOT, "CenterCenter", "G", SU34_TXT_SMALL)
-su34_text("АВТ", 168, -178, ROOT, "CenterCenter", "G", SU34_TXT_SMALL)
+su34_text("ENR", 168, -118, ROOT, "CenterCenter", "G", SU34_TXT_SMALL)
+su34_text("ALT", 168, -148, ROOT, "CenterCenter", "G", SU34_TXT_SMALL)
+su34_text("AUT", 168, -178, ROOT, "CenterCenter", "G", SU34_TXT_SMALL)
 su34_ptext("SU34_WP_DIST", "%.1f", -40, -232, ROOT, "CenterCenter", "G", SU34_TXT_BIG)
-su34_text("УВОД ОТКЛ", 110, -232, ROOT, "CenterCenter", "G", SU34_TXT_BIG)
+su34_text("ESC OFF", 110, -232, ROOT, "CenterCenter", "G", SU34_TXT_BIG)

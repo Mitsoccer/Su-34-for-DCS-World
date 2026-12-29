@@ -8,20 +8,18 @@ local ROOT = su34_page_root(SUB_PAGE_ID.SU34INF)
 local T_S = SU34_T_SMALL
 
 su34_rect(0, 0, 0.86, 0.88, 0.006, ROOT, "SU34_YG")
-su34_softkeys(ROOT, 5, false, {"МРШ", "ППМ", "АЭР"})
-su34_page_mark(ROOT, 4, "SU34_YG")
-for t = 1, 2 do
-	local sel = su34_node(0, 0, ROOT, {"SU34_INF_TAB"}, {{"parameter_in_range", 0, t - 0.1, t + 0.1}})
-	su34_rect(SU34_KEY_BOT[t + 1], -0.94, 0.075, 0.035, 0.005, sel, "SU34_YG")
-end
+su34_softkeys(ROOT, "INF")
+su34_page_mark(ROOT, 4)
+local dct = su34_node(0, 0, ROOT, {"SU34_K_DCT"}, {{"parameter_in_range", 0, 0.5, 1.5}})
+su34_ptext("SU34_K_DCT_NAME", "DCT %s", 0, -0.80, dct, "SU34_F_CYAN", SU34_T_SMALL, "CenterCenter")
 
 local NUM_X, NAME_X, LAT_X, LON_X = -0.62, -0.55, -0.08, 0.32
 local Y0, DY = 0.66, 0.105
 
 su34_text("№", NUM_X, 0.78, ROOT, "SU34_F_YG", T_S, "RightCenter")
-su34_text("ИМЯ", NAME_X, 0.78, ROOT, "SU34_F_YG", T_S, "LeftCenter")
-su34_text("ШИР", LAT_X, 0.78, ROOT, "SU34_F_YG", T_S, "LeftCenter")
-su34_text("ДОЛ", LON_X, 0.78, ROOT, "SU34_F_YG", T_S, "LeftCenter")
+su34_text("NAME", NAME_X, 0.78, ROOT, "SU34_F_YG", T_S, "LeftCenter")
+su34_text("LAT", LAT_X, 0.78, ROOT, "SU34_F_YG", T_S, "LeftCenter")
+su34_text("LON", LON_X, 0.78, ROOT, "SU34_F_YG", T_S, "LeftCenter")
 
 for k = 1, 12 do
 	local row = su34_node(0, Y0 - (k - 1) * DY, ROOT, {"SU34_INF"..k.."_V"}, {{"parameter_in_range", 0, 0.9, 1.1}})

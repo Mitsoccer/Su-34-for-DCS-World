@@ -354,6 +354,20 @@ elements["PS51-BACK"] = default_button(_("PS5 BACK"), devices.PS5, 3033, 3033 + 
 for n = 1, 25 do
 	local id = string.format("%03d", n)
 	elements["MFD-001-BTN-"..id] = default_button(_("MFD1 button "..n), devices.SU34AV, 3100 + n, 1000 + n)
-	elements["MFD-002-BTN-"..id] = default_button(_("MFD3 button "..n), devices.SU34AV, 3200 + n, 2000 + n)
+	elements["MFD-002-BTN-"..id] = default_button(_("MFD2 button "..n), devices.SU34AV, 3200 + n, 2000 + n)
 end
 
+-- Side-console panels and the bezel keys of the three right displays. Set up exactly like the pilot's display keys
+-- above (no use_OBB, commands in the 3xxx range): keys defined in another way were not clickable in DCS.
+dofile(LockOn_Options.script_path.."Su34/Pult/felder.lua")
+for side, base in pairs(SU34_PULT_CMD) do
+	for n = 1, 24 do
+		local hint = SU34_PULT_PAGES[n] and (SU34_PULT_PAGES[n][1].." - "..SU34_PULT_PAGES[n][2]) or SU34_PULT_BOTTOM[n]
+		elements[string.format("SU34-PULT%s-K%02d", side, n)] = default_button(_(hint), devices.SU34AV, base + n, SU34_PULT_ARG[side] + n)
+	end
+end
+for disp, base in pairs(SU34_MFD_KEYS) do
+	for n = 1, 25 do
+		elements[string.format("SU34-MFD%d-BTN-%03d", disp, n)] = default_button(_("MFD"..(disp + 1).." button "..n), devices.SU34AV, base + n, 900 + 100 * disp + n)
+	end
+end

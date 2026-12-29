@@ -130,22 +130,22 @@ su34_box_fill(-0.60, -0.82, 0.28, 0.045, ROOT, "SU34_SHADE")
 su34_box_fill(0.70, -0.82, 0.14, 0.04, ROOT, "SU34_SHADE")
 
 su34_ptext("SU34_MAP_KM", "%.0f", -0.84, 0.86, ROOT, "SU34_F_YG", T_M, "LeftCenter")
-su34_text("км", -0.66, 0.86, ROOT, "SU34_F_YG", T_S, "LeftCenter")
+su34_text("km", -0.66, 0.86, ROOT, "SU34_F_YG", T_S, "LeftCenter")
 
 do
 	local nn = su34_node(-0.38, 0.86, ROOT, {"SU34_HDG_RAD"}, {{"rotate_using_parameter", 0, 1}})
 	su34_seg(0, 0, {{0, -0.04}, {0, 0.04}}, 0.006, nn, "SU34_YG")
 	su34_seg(0, 0, {{-0.018, 0.015}, {0, 0.045}, {0.018, 0.015}}, 0.006, nn, "SU34_YG")
-	su34_text("С", -0.445, 0.86, ROOT, "SU34_F_YG", T_S)
+	su34_text("N", -0.445, 0.86, ROOT, "SU34_F_YG", T_S)
 end
 
 su34_rect(0, 0.86, 0.075, 0.045, 0.005, ROOT, "SU34_YG")
 su34_ptext("SU34_HDG", "%03.0f", 0, 0.86, ROOT, "SU34_F_YG", T_M)
 
-su34_text("ППМ", 0.36, 0.86, ROOT, "SU34_F_YG", T_M, "LeftCenter")
+su34_text("WPT", 0.36, 0.86, ROOT, "SU34_F_YG", T_M, "LeftCenter")
 su34_ptext("SU34_WP_NUM", "%.0f", 0.80, 0.86, ROOT, "SU34_F_YG", T_M, "RightCenter")
 su34_ptext("SU34_WP_DIST", "%.1f", 0.72, 0.76, ROOT, "SU34_F_YG", T_M, "RightCenter")
-su34_text("км", 0.74, 0.76, ROOT, "SU34_F_YG", T_S, "LeftCenter")
+su34_text("km", 0.74, 0.76, ROOT, "SU34_F_YG", T_S, "LeftCenter")
 
 su34_ptext("SU34_IAS", "%.0f", -0.84, 0.76, ROOT, "SU34_F_YG", T_M, "LeftCenter")
 su34_ptext("SU34_ALT", "%.0f", 0.82, -0.82, ROOT, "SU34_F_YG", T_M, "RightCenter")
@@ -156,10 +156,12 @@ do
 	su34_seg(x0 + w, y0, {{0, -0.022}, {0, 0.022}}, 0.005, ROOT, "SU34_YG")
 	su34_seg(x0, y0, {{0, 0}, {w, 0}}, 0.004, ROOT, "SU34_YG")
 	su34_ptext("SU34_MAP_BARKM", "%.0f", x0 + w + 0.04, y0, ROOT, "SU34_F_YG", T_S, "LeftCenter")
-	su34_text("км", x0 + w + 0.15, y0, ROOT, "SU34_F_YG", T_S, "LeftCenter")
+	su34_text("km", x0 + w + 0.15, y0, ROOT, "SU34_F_YG", T_S, "LeftCenter")
 end
 
-su34_softkeys(ROOT, 3, true)
-su34_page_mark(ROOT, 4, "SU34_YG")
+su34_softkeys(ROOT, "MAP", true)
+su34_page_mark(ROOT, 4)
+local dct = su34_node(0, 0, ROOT, {"SU34_K_DCT"}, {{"parameter_in_range", 0, 0.5, 1.5}})
+su34_ptext("SU34_K_DCT_NAME", "DCT %s", 0.82, 0.68, dct, "SU34_F_CYAN", SU34_T_SMALL, "RightCenter")
 
 su34_night_dim(ROOT)

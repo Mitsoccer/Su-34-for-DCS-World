@@ -1,4 +1,6 @@
 
+dofile(current_mod_path..'/config.lua')
+
 declare_plugin("Su-34",
 {
 	displayName     = _("Su-34"),
@@ -11,6 +13,7 @@ declare_plugin("Su-34",
 
 	version		 = "0.1.0",
 	state		 = "installed",
+	binaries	 = SU34_EFM and { 'SU34_EFM.dll' } or nil,
 	info		 = _("Su-34"),
 
 	Skins =
@@ -55,6 +58,21 @@ mount_vfs_texture_path  (current_mod_path .. "/Cockpit/Textures/zz_SU-34-CPT-AMB
 mount_vfs_texture_path  (current_mod_path .. "/Cockpit/Textures/zz2_SU-34-INTERIOR.zip")
 mount_vfs_texture_path  (current_mod_path .. "/Cockpit/Textures/zz3_SU-34-TABLO.zip")
 
-make_flyable('Su-30MKM',  current_mod_path..'/Cockpit/Scripts/', {'Su-33 Flanker by Eagle Dynamics','Su33', old = 54}, current_mod_path..'/Comm/Su-34.lua')
+-- STANDALONE-SCHALTER: SU34_STANDALONE steht in config.lua
+local flugmodell = {'Su-33 Flanker by Eagle Dynamics','Su33', old = 54}
+if SU34_STANDALONE then
+	flugmodell = {nil, old = 54}
+end
+if SU34_EFM then
+	local efm = current_mod_path..'/FM/efm_config.lua'
+	dofile(efm)
+	flugmodell = SU34_FM
+	flugmodell[1] = "Su-34"
+	flugmodell[2] = 'SU34_EFM.dll'
+	flugmodell.config_path = efm
+	flugmodell.old = 54            -- Avionik und Waffen wie bisher
+end
+
+make_flyable('Su-30MKM',  current_mod_path..'/Cockpit/Scripts/', flugmodell, current_mod_path..'/Comm/Su-34.lua')
 
 plugin_done()
