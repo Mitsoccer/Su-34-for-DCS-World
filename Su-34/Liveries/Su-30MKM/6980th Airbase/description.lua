@@ -1,3 +1,67 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:926947ae190cb59ce9a6ec09edc399904f245e8480cd03c0e4b9a602691e3d65
-size 2890
+livery = {
+
+	{"Su-34_1", 0 ,"../../Su-34_RFF/6980th Airbase/Su-34_1_old_D",false};
+	{"Su-34_1", ROUGHNESS_METALLIC ,"Su-34_1_D_RoughMet",true};
+	{"Su-34_1", DECAL ,"empty",true};
+	
+	{"Su-34_2", 0 ,"../../Su-34_RFF/6980th Airbase/Su-34_2_old_D",false};
+	{"Su-34_2", ROUGHNESS_METALLIC ,"Su-34_2_D_RoughMet",true};
+	{"Su-34_2", DECAL ,"empty",true};
+	
+	
+	{"Su-34_3", 0 ,"../../Su-34_RFF/6980th Airbase/Su-34_3_old_D",false};
+	{"Su-34_3", ROUGHNESS_METALLIC ,"Su-34_3_D_RoughMet",true};
+	
+	
+		
+	
+	{"Su-34_1_MAIN_N_R", 0 ,"../../Su-34_RFF/6980th Airbase/Su-34_1_old_D",false};
+	{"Su-34_1_MAIN_N_R", ROUGHNESS_METALLIC ,"Su-34_1_D_RoughMet",true};
+	{"Su-34_1_MAIN_N_R", DECAL ,"../../Su-34_RFF/6980th Airbase/Su-34_nomer_",false};
+	
+	{"Su-34_MAIN_N_N_R", 0 ,"../../Su-34_RFF/6980th Airbase/Su-34_1_old_D",false};
+	{"Su-34_MAIN_N_N_R", ROUGHNESS_METALLIC ,"Su-34_1_D_RoughMet",true};
+	{"Su-34_MAIN_N_N_R", DECAL ,"../../Su-34_RFF/6980th Airbase/Su-34_nomer_",false};	
+
+
+	
+
+	{"Su-34_1_MAIN_L_N", 0 ,"../../Su-34_RFF/6980th Airbase/Su-34_1_old_D",false};
+	{"Su-34_1_MAIN_L_N", ROUGHNESS_METALLIC ,"Su-34_1_D_RoughMet",true};
+	{"Su-34_1_MAIN_L_N", DECAL ,"../../Su-34_RFF/6980th Airbase/Su-34_nomer_",false};
+	
+	{"Su-34_1_MAIN_L_N_N", 0 ,"../../Su-34_RFF/6980th Airbase/Su-34_1_old_D",false};
+	{"Su-34_1_MAIN_L_N_N", ROUGHNESS_METALLIC ,"Su-34_1_D_RoughMet",true};
+	{"Su-34_1_MAIN_L_N_N", DECAL ,"../../Su-34_RFF/6980th Airbase/Su-34_nomer_",false};	
+
+
+	
+	
+	
+	{"Su-34_1_KIL_R_MAIN_N", 0 ,"../../Su-34_RFF/6980th Airbase/Su-34_1_old_D",false};
+	{"Su-34_1_KIL_R_MAIN_N", ROUGHNESS_METALLIC ,"Su-34_1_D_RoughMet",true};
+	{"Su-34_1_KIL_R_MAIN_N", DECAL ,"../../Su-34_RFF/6980th Airbase/Su-34_nomer_",false};
+	
+	{"Su-34_1_KIL_R_MAIN_N_N", 0 ,"../../Su-34_RFF/6980th Airbase/Su-34_1_old_D",false};
+	{"Su-34_1_KIL_R_MAIN_N_N", ROUGHNESS_METALLIC ,"Su-34_1_D_RoughMet",true};
+	{"Su-34_1_KIL_R_MAIN_N_N", DECAL ,"../../Su-34_RFF/6980th Airbase/Su-34_nomer_",false};	
+
+
+	
+	{"Su-34_1_KIL_MAIN_N", 0 ,"../../Su-34_RFF/6980th Airbase/Su-34_1_old_D",false};
+	{"Su-34_1_KIL_MAIN_N", ROUGHNESS_METALLIC ,"Su-34_1_D_RoughMet",true};
+	{"Su-34_1_KIL_MAIN_N", DECAL ,"../../Su-34_RFF/6980th Airbase/Su-34_nomer_",false};
+	
+	{"Su-34_1_KIL_MAIN_N_N", 0 ,"../../Su-34_RFF/6980th Airbase/Su-34_1_old_D",false};
+	{"Su-34_1_KIL_MAIN_N_N", ROUGHNESS_METALLIC ,"Su-34_1_D_RoughMet",true};
+	{"Su-34_1_KIL_MAIN_N_N", DECAL ,"../../Su-34_RFF/6980th Airbase/Su-34_nomer_",false};	
+
+	{"ptb3000_su24", 0, "../../Su-34_RFF/6980th Airbase/ptb3000_su-24_dif", false};
+	{"ptb3000_su24", 2, "../../Su-34_RFF/6980th Airbase/ptb3000_su-24_spec", false};
+	{"ptb3000_su24", 1, "../../Su-34_RFF/6980th Airbase/ptb3000_su-24_normal", false};
+
+	
+}
+name = "Russian Air Force (6980th Airbase)"
+name_ru = "ВКС России (Авиабаза 6980 Шагол)"
+countries = {"RUS",}

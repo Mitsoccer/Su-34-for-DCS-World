@@ -1,3 +1,64 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:8be03b4c1b07ad2243c8c8100d072c98d34516856a27d25d6ec8fda73c7d2891
-size 1953
+livery = {
+
+	{"Su-34_1", 0 ,"Su-34_1_D",true};
+	{"Su-34_1", ROUGHNESS_METALLIC ,"Su-34_1_D_RoughMet",true};
+	{"Su-34_1", DECAL ,"Su-34_nomer_",true};
+	
+	{"Su-34_2", 0 ,"Su-34_2_D",true};
+	{"Su-34_2", ROUGHNESS_METALLIC ,"Su-34_2_D_RoughMet",true};
+	{"Su-34_2", DECAL ,"Su-34_nomer_",true};
+	
+	{"Su-34_3", 0 ,"Su-34_3_D",true};
+	{"Su-34_3", ROUGHNESS_METALLIC ,"Su-34_3_D_RoughMet",true};
+
+	
+	
+	
+	
+	
+	{"Su-34_1_MAIN_N_R", 0 ,"Su-34_1_D",true};
+	{"Su-34_1_MAIN_N_R", ROUGHNESS_METALLIC ,"Su-34_1_D_RoughMet",true};
+	{"Su-34_1_MAIN_N_R", DECAL ,"Su-34_nomer_",true};
+	
+	{"Su-34_MAIN_N_N_R", 0 ,"Su-34_1_D",true};
+	{"Su-34_MAIN_N_N_R", ROUGHNESS_METALLIC ,"Su-34_1_D_RoughMet",true};
+	{"Su-34_MAIN_N_N_R", DECAL ,"Su-34_nomer_",true};	
+
+	
+
+	{"Su-34_1_MAIN_L_N", 0 ,"Su-34_1_D",true};
+	{"Su-34_1_MAIN_L_N", ROUGHNESS_METALLIC ,"Su-34_1_D_RoughMet",true};
+	{"Su-34_1_MAIN_L_N", DECAL ,"Su-34_nomer_",true};
+	
+	{"Su-34_1_MAIN_L_N_N", 0 ,"Su-34_1_D",true};
+	{"Su-34_1_MAIN_L_N_N", ROUGHNESS_METALLIC ,"Su-34_1_D_RoughMet",true};
+	{"Su-34_1_MAIN_L_N_N", DECAL ,"Su-34_nomer_",true};	
+
+	
+	
+	
+
+	
+	
+	{"Su-34_1_KIL_R_MAIN_N", 0 ,"Su-34_1_D",true};
+	{"Su-34_1_KIL_R_MAIN_N", ROUGHNESS_METALLIC ,"Su-34_1_D_RoughMet",true};
+	{"Su-34_1_KIL_R_MAIN_N", DECAL ,"Su-34_nomer_",true};
+	
+	{"Su-34_1_KIL_R_MAIN_N_N", 0 ,"Su-34_1_D",true};
+	{"Su-34_1_KIL_R_MAIN_N_N", ROUGHNESS_METALLIC ,"Su-34_1_D_RoughMet",true};
+	{"Su-34_1_KIL_R_MAIN_N_N", DECAL ,"Su-34_nomer_",true};	
+
+	
+	{"Su-34_1_KIL_MAIN_N", 0 ,"Su-34_1_D",true};
+	{"Su-34_1_KIL_MAIN_N", ROUGHNESS_METALLIC ,"Su-34_1_D_RoughMet",true};
+	{"Su-34_1_KIL_MAIN_N", DECAL ,"Su-34_nomer_",true};
+	
+	{"Su-34_1_KIL_MAIN_N_N", 0 ,"Su-34_1_D",true};
+	{"Su-34_1_KIL_MAIN_N_N", ROUGHNESS_METALLIC ,"Su-34_1_D_RoughMet",true};
+	{"Su-34_1_KIL_MAIN_N_N", DECAL ,"Su-34_nomer_",true};	
+
+	
+}
+name = "1 Russian Air Force"
+name_ru = "ВВС России"
+countries = {"RUS",}

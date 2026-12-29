@@ -1,3 +1,16 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:22979f7d14a5a5fbb303a56d016b9a605935b3c53923705af3f91001fc29597d
-size 360
+local gettext = require("i_18n")
+_ = gettext.translate
+
+warmupDelay             = 85.0    -- sec
+cooldownDelay             = 180.0    -- sec
+
+bearingMemoryDuration    = 3.0    -- sec
+rangeMemoryDuration        = 15.0    -- sec
+
+bearingAcqDuration        = 0.5    -- sec
+rangeAcqDuration        = 0.5    -- sec
+
+device_timer_dt = 0.05
+
+
+need_to_be_closed = true

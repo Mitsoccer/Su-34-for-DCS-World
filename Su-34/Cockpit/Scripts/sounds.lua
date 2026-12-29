@@ -1,3 +1,17 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:4a362b4355e0e9595a6c61af845c30f9ce822a059125b98d904e6d9c959e4686
-size 273
+--[[
+sounds ids 1 ... n
+]]
+local count = 0
+local function counter()
+	count = count + 1
+	return count
+end
+
+SOUND_NOSOUND = -1
+
+SOUND_SW				 	= counter()
+SOUND_SW2				 	= counter()
+KNOB_1				 		= counter()
+Button1				 		= counter()
+Button2				 		= counter()
+ 

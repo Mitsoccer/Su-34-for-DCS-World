@@ -1,3 +1,2 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:f21d3d7027e0de3364049537cbd99d3f160d362a55db4e3486c7240bf08e4f8d
-size 61
+wave = "Effects/Aircrafts/RWR/rwr_track.wav"
+detached = true

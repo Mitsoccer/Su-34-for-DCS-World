@@ -1,3 +1,6 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:5447dd3a7f1a87f36bf565d3e55fbd097c49b8d91c1516f03b19b774df7154f0
-size 342
+FLANKERS = {}
+
+FLANKERS["Su-30MKM"] = { NAME="Su-30MKM", DISPLAY_NAME="Su-34", ROLE="AA", UFC_TYPE='MK', is_FC3=true, BASE='MKI', is_CRDR=false, old = 54, external = true, multirole = true, IS_SU34 = true }
+FLANKERS["Su-34"]     = FLANKERS["Su-30MKM"]
+FLANKERS["Su-34_RFF"] = FLANKERS["Su-30MKM"]
+FLANKERS["Su-34_AA"]  = FLANKERS["Su-30MKM"]

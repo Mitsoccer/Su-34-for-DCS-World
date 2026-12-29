@@ -1,3 +1,38 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:5e5f4f5494daa6dd22a2c8c8d9b6558f5c3e420e4aae5ea0e72dee2c684bad67
-size 1103
+dofile(LockOn_Options.common_script_path.."tools.lua")
+localize_table = {}
+ 
+dofile(LockOn_Options.script_path.."l10n/ru.lua")
+dofile(LockOn_Options.script_path.."l10n/en.lua")
+
+aircraft_type = get_aircraft_type()
+
+function getLocale(str)
+ 	livery = ''
+	if aircraft_type == "Su-30SM" then
+		livery = get_livery_setting_from_plugin("FlankerEx","CPLocalList_Su-30SM")
+	elseif aircraft_type == "Su-30MKA" then
+		livery = get_livery_setting_from_plugin("FlankerEx","CPLocalList_Su-30MKA")
+	elseif aircraft_type == "Su-30MKI" then
+		livery = get_livery_setting_from_plugin("FlankerEx","CPLocalList_Su-30MKI")
+	elseif aircraft_type == "Su-30MKM" then
+		livery = get_livery_setting_from_plugin("FlankerEx","CPLocalList_Su-30MKM")	
+	end
+
+	language = "EN"
+	clanguage = LockOn_Options.cockpit_language
+	if clanguage == 'russian' or clanguage == 'native' then
+		language = "RU"
+	end	
+	
+	if	localize_table[language] == nil then
+		return str
+	else
+		if localize_table[language][str] == nil then
+			return str
+		end
+		return localize_table[language][str]
+	end
+	return '/'
+end
+
+ 

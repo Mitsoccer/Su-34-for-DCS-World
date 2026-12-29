@@ -1,3 +1,2 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:5a4105b5e514a0bf92de0a9a46567fe305539e63d9e3ddb51097e8022684dc9c
-size 60
+wave = "Effects/Aircrafts/RWR/rwr_lock.wav"
+detached = true

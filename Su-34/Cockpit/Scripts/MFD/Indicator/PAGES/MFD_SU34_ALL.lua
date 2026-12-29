@@ -1,3 +1,4 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:6216794defcf37bc5c8856a02a41fa6867c364a780529e85d0bd46e5b6eeaa34
-size 281
+local P = LockOn_Options.script_path.."MFD/Indicator/PAGES/"
+for _, f in ipairs({"MFD_BASE", "OFF", "MFD_SU34ADI", "MFD_SU34HSI", "MFD_SU34SYS", "MFD_SU34SMS", "MFD_SU34MAP", "MFD_SU34INF", "MFD_SU34BLK2", "MFD_SU34BLK5", "MFD_SU34RDR", "MFD_SU34TV"}) do
+	dofile(P..f..".lua")
+end
