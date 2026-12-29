@@ -1,23 +1,3 @@
-dofile(LockOn_Options.common_script_path.."devices_defs.lua")
-dofile(LockOn_Options.common_script_path.."ViewportHandling.lua") 
-dofile(LockOn_Options.script_path.."MFD/Indicator/utils.lua")
-
- 
-indicator_type = indicator_types.COMMON
-purposes       = {render_purpose.GENERAL, render_purpose.HUD_ONLY_VIEW}
-
-BASE       = 1
-INDICATION = 2
-
-page_subsets  = {
-	[BASE]    		= LockOn_Options.script_path.."UFCP/Indicator/base_page.lua",
-	[INDICATION]    = LockOn_Options.script_path.."UFCP/Indicator/indication_sm.lua",
-}
-
-pages = 
-{
-	{ BASE, INDICATION },
-}
-
-init_pageID     = BASE
- 
+version https://git-lfs.github.com/spec/v1
+oid sha256:1502a0692d59769ae223fb703a651e9d3203683a7c66b8f0f03407484d532249
+size 600

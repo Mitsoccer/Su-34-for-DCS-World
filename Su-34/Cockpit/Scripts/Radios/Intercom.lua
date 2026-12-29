@@ -1,20 +1,3 @@
-dofile(LockOn_Options.script_path.."command_defs.lua")
-
-local dev = GetSelf()
-
-GUI = {
-}
-
-local update_time_step = 1 
- 
-function post_initialize()
-	str_ptr = string.sub(tostring(dev.link), 10)
-	get_param_handle("SU30_INTERCOM_PTR"):set(str_ptr)
-end
-
-function SetCommand(command,value)
-    
-end
-
-need_to_be_closed = false -- close lua state after initialization
-
+version https://git-lfs.github.com/spec/v1
+oid sha256:a8a1773d404c805ae3b10cda2f9a673393edec1ec6d8865120c9d6f4361c5ba2
+size 362

@@ -1,7 +1,3 @@
-dofile(LockOn_Options.script_path.."MFD/Indicator/MFD_pages_id.lua")
-dofile(LockOn_Options.script_path.."MFD/Indicator/MFD_def.lua")
-dofile(LockOn_Options.script_path.."MFD/Indicator/PAGES/su34_mfd_common.lua")
-
-local ROOT = su34_page_root(SUB_PAGE_ID.SU34BLK5)
-su34_page_mark(ROOT, 5, "SU34_YG")
-su34_night_dim(ROOT)
+version https://git-lfs.github.com/spec/v1
+oid sha256:9a37e39dcf4e05da31bed877749b5812a8c636ede99cb258da4149ce0e7ac235
+size 318
